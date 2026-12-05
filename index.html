@@ -9,10 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono&family=Noto+Sans+Devanagari:wght@400;700&family=Tiro+Devanagari+Hindi&family=Hind:wght@300;400;500;600;700&family=Mukta:wght@300;400;500;600;700&family=Yatra+One&family=Kalam&family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
 <style>
-/* ===== Design tokens (light) ===== */
 :root{--bg-app:#fff;--bg-surface:#fff;--bg-surface-container:#f0f4f9;--bg-hover:#e4e9f1;--text-primary:#1f1f1f;--text-secondary:#5f6368;--border-subtle:#dadce0;--accent-primary:#0b57d0;--accent-container:#d3e3fd;--accent-on-container:#041e49;--on-accent:#fff;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-/* ===== Dark ===== */
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg-app:#131314;--bg-surface:#1e1f20;--bg-surface-container:#282a2c;--bg-hover:#333537;--text-primary:#e3e3e3;--text-secondary:#9aa0a6;--border-subtle:#3c4043;--accent-primary:#a8c7fa;--accent-container:#0842a0;--accent-on-container:#d3e3fd;--on-accent:#062e6f}}
 :root[data-theme="dark"]{--bg-app:#131314;--bg-surface:#1e1f20;--bg-surface-container:#282a2c;--bg-hover:#333537;--text-primary:#e3e3e3;--text-secondary:#9aa0a6;--border-subtle:#3c4043;--accent-primary:#a8c7fa;--accent-container:#0842a0;--accent-on-container:#d3e3fd;--on-accent:#062e6f}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -25,7 +23,7 @@ button{cursor:pointer;background:none;border:0}
 :focus-visible{outline:2px solid var(--accent-primary);outline-offset:2px}
 .mono{font-family:"JetBrains Mono",monospace;font-size:12px}
 .mut{color:var(--text-secondary)}
-/* ===== Top app bar ===== */
+.banner{background:var(--accent-container);color:var(--accent-on-container);text-align:center;padding:8px 16px;font-weight:500;font-size:13px}
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;min-height:64px;background:var(--bg-app);display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 16px}
 .ib{width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;color:var(--text-secondary)}
 .ib:hover{background:var(--bg-hover);color:var(--text-primary)}
@@ -38,11 +36,12 @@ button{cursor:pointer;background:none;border:0}
 .search .ib{width:32px;height:32px}
 kbd{font:12px "JetBrains Mono",monospace;border:1px solid var(--border-subtle);border-radius:6px;padding:0 6px;color:var(--text-secondary)}
 .acts{display:flex;align-items:center;gap:4px;position:relative}
-.av{width:32px;height:32px;border-radius:50%;background:var(--accent-container);color:var(--accent-on-container);font-weight:600}
-.pop{position:absolute;right:0;top:48px;background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:16px;padding:8px;min-width:220px;z-index:55}
-.pop button{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:12px}
-.pop button:hover{background:var(--bg-hover)}
-/* ===== Shell / sidebar ===== */
+.av{width:32px;height:32px;border-radius:50%;background:var(--accent-container);color:var(--accent-on-container);font-weight:600;overflow:hidden;display:inline-flex;align-items:center;justify-content:center}
+.av img{width:100%;height:100%;object-fit:cover}
+.pop{position:absolute;right:0;top:48px;background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:16px;padding:8px;min-width:230px;z-index:55}
+.pop .uinfo{padding:8px 12px;border-bottom:1px solid var(--border-subtle);margin-bottom:4px;font-size:12px;color:var(--text-secondary)}
+.pop button,.pop a{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:12px;text-decoration:none}
+.pop button:hover,.pop a:hover{background:var(--bg-hover)}
 .shell{display:grid;grid-template-columns:256px minmax(0,1fr);transition:grid-template-columns .2s}
 .shell.rail{grid-template-columns:72px minmax(0,1fr)}
 aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + 64px);align-self:start;padding:8px 12px;display:flex;flex-direction:column;gap:12px}
@@ -56,7 +55,6 @@ aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + 64px);align-self:s
 .rail .lb,.rail .ni .n{display:none}
 .rail .cta{padding:0;width:56px;justify-content:center}.rail .ni{padding:0;justify-content:center}
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .2s;z-index:70}
-/* ===== Main ===== */
 main{padding:8px 16px 40px;min-width:0}
 h1{font-size:24px;font-weight:500;margin:4px 0 12px}
 .tool{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-bottom:16px}
@@ -85,7 +83,6 @@ h1{font-size:24px;font-weight:500;margin:4px 0 12px}
 .empty svg{width:48px;height:48px;opacity:.6}.empty h3{color:var(--text-primary);font-weight:500;margin:12px 0 4px;font-size:16px}
 .pill{background:var(--accent-primary);color:var(--on-accent);border-radius:9999px;padding:10px 24px;font-weight:500;display:inline-flex;gap:8px;align-items:center;text-decoration:none;margin-top:16px}
 .pill.o{background:none;color:var(--accent-primary);border:1px solid var(--border-subtle)}
-/* ===== Font detail page ===== */
 .bag{position:relative;color:var(--text-primary)}
 .bag b{position:absolute;top:2px;right:0;min-width:18px;height:18px;border-radius:9px;background:var(--accent-primary);color:var(--on-accent);font:600 11px/18px Inter,sans-serif;text-align:center;padding:0 4px}
 .back{display:inline-flex;align-items:center;gap:8px;color:var(--accent-primary);font-weight:500;text-decoration:none;padding:6px 0;margin-bottom:8px}
@@ -103,17 +100,13 @@ h1{font-size:24px;font-weight:500;margin:4px 0 12px}
 .sty .mono{display:block;margin-bottom:4px;color:var(--text-secondary)}
 .gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
 .gl span{border:1px solid var(--border-subtle);border-radius:12px;text-align:center;padding:10px 0;font-size:28px;line-height:1.3}
-/* ===== Toast + modal ===== */
 #toast{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:90;background:#303030;color:#fff;padding:12px 20px;border-radius:8px;transform:translateY(24px);opacity:0;pointer-events:none;transition:.2s}
 #toast.show{transform:none;opacity:1}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:80}
 .modal.show{opacity:1;pointer-events:auto}
-.dlg{background:var(--bg-surface);border-radius:24px;padding:24px;width:min(640px,100%);max-height:100%;overflow:auto;transform:translateY(16px) scale(.98);transition:transform .2s}
-.modal.show .dlg{transform:none}
-.dlg input[type=text]{width:100%;border:1px solid var(--border-subtle);border-radius:9999px;padding:10px 16px;background:var(--bg-surface);margin:12px 0 8px}
-#mp{padding:12px 0;line-height:1.3;overflow-wrap:anywhere}
-pre{background:var(--bg-surface-container);border-radius:12px;padding:12px;overflow-x:auto;margin-top:12px}
-/* ===== Responsive ===== */
+.dlg{background:var(--bg-surface);border-radius:24px;padding:24px;width:min(520px,100%);max-height:100%;overflow:auto}
+.dlg label{display:block;font-weight:500;margin:10px 0}
+.dlg input[type=text],.dlg select{width:100%;border:1px solid var(--border-subtle);border-radius:12px;padding:10px 14px;background:var(--bg-surface);margin-top:4px;font-weight:400}
 @media (max-width:767px){
  .shell,.shell.rail{grid-template-columns:minmax(0,1fr)}
  aside{position:fixed;left:0;top:0;bottom:0;width:280px;background:var(--bg-surface);z-index:75;padding:calc(16px + env(safe-area-inset-top,0px)) 12px 16px;transform:translateX(-100%);transition:transform .2s;border-radius:0 24px 24px 0}
@@ -125,54 +118,77 @@ pre{background:var(--bg-surface-container);border-radius:12px;padding:12px;overf
 </style>
 </head>
 <body>
+<div class="banner" id="banner" hidden></div>
 <header class="top">
   <button class="ib" id="menu" aria-label="Main menu"><span data-i="menu"></span></button>
-  <a class="logo" href="#" aria-label="Fontra"><span class="lt">Fontra<i></i></span></a>
+  <a class="logo" href="#" aria-label="Fontra"><span class="lt" id="brandName">Fontra<i></i></span></a>
   <label class="search"><span data-i="search" class="mut"></span><input id="q" type="text" placeholder="Search fonts, designers, tags" aria-label="Search fonts"><button class="ib" id="clr" aria-label="Clear search" hidden><span data-i="close"></span></button><kbd>/</kbd></label>
   <div class="acts">
     <button class="ib bag" id="bag" aria-label="Open bag and download fonts"><span id="bagi"></span><b id="bc" hidden>0</b></button>
     <button class="ib" id="theme" aria-label="Toggle theme"></button>
     <button class="ib" id="help" aria-label="Help"><span data-i="help"></span></button>
     <button class="av" id="av" aria-label="Account menu">G</button>
-    <div class="pop" id="pop" hidden><button data-demo>Sign in with Google</button><button data-demo>Sign in with GitHub</button><button data-demo>Settings</button></div>
+    <div class="pop" id="pop" hidden></div>
   </div>
 </header>
 
 <div class="shell" id="shell">
   <aside id="side">
-    <button class="cta" id="up"><span data-i="add"></span><span class="lb">Upload font</span></button>
+    <button class="cta" id="up"><span data-i="add"></span><span class="lb">Submit font</span></button>
     <nav id="nav"></nav>
   </aside>
   <div class="scrim" id="scrim"></div>
   <main>
     <section id="detail" hidden></section>
     <div id="listv">
-    <h1 id="title">Explore fonts</h1>
-    <div class="tool">
-      <div class="chips" id="chips"></div>
-      <div class="ctl">
-        <span class="mut" id="cnt"></span>
-        <select id="sort" aria-label="Sort"><option value="d">Most downloaded</option><option value="y">Newest</option><option value="n">A–Z</option></select>
-        <div class="seg"><button id="vg" class="on" aria-label="Grid view"><span data-i="grid"></span></button><button id="vl" aria-label="List view"><span data-i="list"></span></button></div>
+      <h1 id="title">Explore fonts</h1>
+      <div class="tool">
+        <div class="chips" id="chips"></div>
+        <div class="ctl">
+          <span class="mut" id="cnt"></span>
+          <select id="sort" aria-label="Sort"><option value="d">Most downloaded</option><option value="y">Newest</option><option value="n">A–Z</option></select>
+          <div class="seg"><button id="vg" class="on" aria-label="Grid view"><span data-i="grid"></span></button><button id="vl" aria-label="List view"><span data-i="list"></span></button></div>
+        </div>
       </div>
-    </div>
-    <div class="grid" id="grid"></div>
+      <div class="grid" id="grid"></div>
     </div>
   </main>
 </div>
 
 <div id="toast" role="status"></div>
-<div class="modal" id="modal"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="mt">
-  <div class="ch"><div><h2 id="mt"></h2><p class="mut" id="ms"></p></div><button class="ib" id="mx" aria-label="Close"><span data-i="close"></span></button></div>
-  <input type="text" id="mi" aria-label="Preview text">
-  <input type="range" id="mz" min="20" max="96" value="48" aria-label="Size" style="width:100%">
-  <div id="mp"></div>
-  <pre class="mono" id="mc"></pre>
-  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="pill" id="mcp"><span data-i="copy"></span>Copy CSS</button><a class="pill o" id="mdl" target="_blank" rel="noopener"><span data-i="dl"></span>Download</a></div>
-</div></div>
 
-<script>
-/* ===== Icons (Material paths) ===== */
+<!-- Submit Font Modal -->
+<div class="modal" id="subModal">
+  <div class="dlg" role="dialog" aria-modal="true">
+    <div class="ch"><div><h2>Submit a Font</h2><p class="mut">Sent to Fontra Admin for approval</p></div><button class="ib" id="subClose" aria-label="Close"><span data-i="close"></span></button></div>
+    <label>Font Name<input type="text" id="subName" placeholder="e.g. Shubh Vivah"></label>
+    <label>Encoding / Script
+      <select id="subEnc">
+        <option value="Unicode">Unicode</option>
+        <option value="Kruti Dev">Kruti Dev</option>
+        <option value="AMS Calligraphy">AMS Calligraphy</option>
+        <option value="Latin">Latin</option>
+      </select>
+    </label>
+    <label>Font File URL or Filename<input type="text" id="subFile" placeholder="e.g. shubh-vivah.ttf or https://..."></label>
+    <button class="pill" id="subSend">Submit to Admin</button>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-analytics.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+import { getFirestore, collection, doc, onSnapshot, setDoc, addDoc, updateDoc, increment, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+import { getFirebaseConfig } from "./firebase-config.js";
+
+const firebaseConfig = await getFirebaseConfig();
+const app = initializeApp(firebaseConfig);
+try { getAnalytics(app); } catch (_) {}
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+/* ===== Icons ===== */
 const IC={
   menu:'M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z',
   search:'M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z',
@@ -182,7 +198,6 @@ const IC={
   home:'M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z',
   heart:'M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z',
   heartf:'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z',
-  dl:'M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z',
   copy:'M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z',
   grid:'M3 3v8h8V3H3zm6 6H5V5h4v4zm-6 4v8h8v-8H3zm6 6H5v-4h4v4zm4-16v8h8V3h-8zm6 6h-4V5h4v4zm-6 4v8h8v-8h-8zm6 6h-4v-4h4v4z',
   list:'M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z',
@@ -194,37 +209,45 @@ const IC={
 const ic=(n,s=20)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true"><path fill="currentColor" d="${IC[n]}"/></svg>`;
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=ic(e.dataset.i));
 
-/* ===== Data & Constants (ordered before render to avoid TDZ) ===== */
+/* ===== Default Fallback Fonts + Constants ===== */
 const HI='हिंदी टाइपिंग और सुंदर देवनागरी लिपि',EN='Quick brown fox jumps over the lazy dog';
-const F=[
- {n:'Noto Sans Devanagari',d:'Google / Noto',c:'unicode-hindi',t:['sans','hindi','marathi'],y:2018,dl:48200,w:9,x:HI},
- {n:'Tiro Devanagari Hindi',d:'Tiro Typeworks',c:'unicode-hindi',t:['serif','hindi','newspaper'],y:2020,dl:9400,w:2,x:HI},
- {n:'Hind',d:'Indian Type Foundry',c:'unicode-hindi',t:['sans','hindi','typing'],y:2014,dl:31500,w:5,x:HI},
- {n:'Mukta',d:'Ek Type',c:'unicode-hindi',t:['sans','hindi','marathi'],y:2015,dl:22800,w:7,x:HI},
- {n:'Yatra One',d:'Catharsis Fonts',c:'unicode-hindi',t:['display','hindi','wedding'],y:2016,dl:12100,w:1,x:'शुभ विवाह · श्री गणेशाय नमः'},
- {n:'Kalam',d:'Indian Type Foundry',c:'unicode-hindi',t:['handwriting','hindi'],y:2016,dl:17600,w:3,x:'नमस्ते, आपका स्वागत है'},
- {n:'Poppins',d:'Indian Type Foundry',c:'latin',t:['sans','geometric'],y:2014,dl:96000,w:18,x:EN},
- {n:'Playfair Display',d:'Claus Eggers Sørensen',c:'latin',t:['serif','display'],y:2012,dl:54300,w:12,x:EN}
+const DEFAULT_FONTS=[
+ {id:'noto-sans-devanagari',n:'Noto Sans Devanagari',d:'Google / Noto',c:'unicode-hindi',t:['sans','hindi','marathi'],y:2018,dl:48200,x:HI,st:'published'},
+ {id:'tiro-devanagari-hindi',n:'Tiro Devanagari Hindi',d:'Tiro Typeworks',c:'unicode-hindi',t:['serif','hindi','newspaper'],y:2020,dl:9400,x:HI,st:'published'},
+ {id:'hind',n:'Hind',d:'Indian Type Foundry',c:'unicode-hindi',t:['sans','hindi','typing'],y:2014,dl:31500,x:HI,st:'published'},
+ {id:'mukta',n:'Mukta',d:'Ek Type',c:'unicode-hindi',t:['sans','hindi','marathi'],y:2015,dl:22800,x:HI,st:'published'},
+ {id:'yatra-one',n:'Yatra One',d:'Catharsis Fonts',c:'unicode-hindi',t:['display','hindi','wedding'],y:2016,dl:12100,x:'शुभ विवाह · श्री गणेशाय नमः',st:'published'},
+ {id:'kalam',n:'Kalam',d:'Indian Type Foundry',c:'unicode-hindi',t:['handwriting','hindi'],y:2016,dl:17600,x:'नमस्ते, आपका स्वागत है',st:'published'},
+ {id:'poppins',n:'Poppins',d:'Indian Type Foundry',c:'latin',t:['sans','geometric'],y:2014,dl:96000,x:EN,st:'published'},
+ {id:'playfair-display',n:'Playfair Display',d:'Claus Eggers Sørensen',c:'latin',t:['serif','display'],y:2012,dl:54300,x:EN,st:'published'}
 ];
+let F=[...DEFAULT_FONTS];
+let remoteSettings={name:'Fontra',prev:'',mode:'random',accent:'Blue',banner:'',bannerOn:false,uploads:true};
+let currentUser=null;
+
 const WT={'Noto Sans Devanagari':[400,700],'Hind':[300,400,500,600,700],'Mukta':[300,400,500,600,700],'Poppins':[300,400,500,600,700],'Playfair Display':[400,700]};
 const WN={300:'Light',400:'Regular',500:'Medium',600:'SemiBold',700:'Bold'};
 const DEV='अ आ इ ई उ ऊ ऋ ए ऐ ओ औ अं अः क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल व श ष स ह क्ष त्र ज्ञ श्र ◌ा ◌ि ◌ी ◌ु ◌ू ◌े ◌ै ◌ो ◌ौ ◌ं ◌ः ० १ २ ३ ४ ५ ६ ७ ८ ९'.split(' ');
 const LAT=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789&!?@#$%'];
 const NAV=[['all','Explore','home'],['fav','Favorites','heart'],['hi','Hindi fonts','अ'],['lat','Latin fonts','A']];
 const CH=[['all','All'],['sans','Sans'],['serif','Serif'],['display','Display'],['handwriting','Handwriting']];
-const scopeFn={all:()=>true,fav:f=>fav.has(f.n),hi:f=>f.c==='unicode-hindi',lat:f=>f.c==='latin'};
-const st={scope:'all',chip:'all',q:'',sort:'d',view:'g'},fav=new Set(['Hind']);
-const $=id=>document.getElementById(id),cp=n=>new Intl.NumberFormat('en',{notation:'compact'}).format(n);
+const scopeFn={
+  all:()=>true,
+  fav:f=>fav.has(f.n),
+  hi:f=>['unicode-hindi','krutidev','ams-calligraphy'].includes(f.c),
+  lat:f=>['latin','sans-serif','serif','monospace'].includes(f.c)
+};
+const st={scope:'all',chip:'all',q:'',sort:'d',view:'g'},fav=new Set(JSON.parse(localStorage.getItem('fontra-fav')||'["Hind"]'));
+const $=id=>document.getElementById(id),cp=n=>new Intl.NumberFormat('en',{notation:'compact'}).format(n||0);
 const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const url=f=>'https://fonts.google.com/specimen/'+encodeURIComponent(f.n).replace(/%20/g,'+');
 const css=f=>`<link href="https://fonts.googleapis.com/css2?family=${encodeURIComponent(f.n).replace(/%20/g,'+')}&display=swap" rel="stylesheet">\nfont-family: '${f.n}', sans-serif;`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-/* ===== Toast ===== */
-let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2400)}
-async function copy(s){try{await navigator.clipboard.writeText(s);toast('Copied to clipboard')}catch(e){toast('Couldn’t copy. Select the text and copy it manually.')}}
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600)}
+async function copy(s){try{await navigator.clipboard.writeText(s);toast('Copied to clipboard')}catch(e){toast('Couldn’t copy. Select manually.')}}
 
-/* ===== Theme (syncs with Admin settings if present) ===== */
+/* ===== Theme ===== */
 const TH=[
 ['Blue','#0b57d0','#d3e3fd','#041e49','#fff','#a8c7fa','#0842a0','#d3e3fd','#062e6f'],
 ['Teal','#006a6a','#9cf1f0','#002020','#fff','#80d5d4','#004f50','#9cf1f0','#003737'],
@@ -242,30 +265,94 @@ const TH=[
 ['Sky','#0061a4','#d1e4ff','#001d36','#fff','#9ecaff','#00497d','#d1e4ff','#003258'],
 ['Mint','#006c4c','#89f8c7','#002114','#fff','#6cdbac','#005138','#89f8c7','#003826']
 ];
-function pickPalette(){
-  try{
-    const raw=JSON.parse(localStorage.getItem('fontra-admin')||'null');
-    if(raw&&raw.set&&raw.set.mode==='fixed'){
-      const found=TH.find(x=>x[0]===raw.set.accent);
-      if(found)return found;
-    }
-  }catch(e){}
-  return TH[Math.floor(Math.random()*TH.length)];
+let T=TH[Math.floor(Math.random()*TH.length)];
+function applyDynamicTheme(){
+  if(remoteSettings.mode==='fixed'){
+    T=TH.find(x=>x[0]===remoteSettings.accent)||T;
+  }
+  const d=document.documentElement.dataset.theme==='dark';
+  const a=d?T.slice(5):T.slice(1,5),s=document.documentElement.style;
+  ['--accent-primary','--accent-container','--accent-on-container','--on-accent'].forEach((k,i)=>s.setProperty(k,a[i]));
+  $('theme').innerHTML=ic(d?'sun':'moon');
 }
-const T=pickPalette();
-function accent(d){const a=d?T.slice(5):T.slice(1,5),s=document.documentElement.style;['--accent-primary','--accent-container','--accent-on-container','--on-accent'].forEach((k,i)=>s.setProperty(k,a[i]))}
-function setTheme(d){document.documentElement.dataset.theme=d?'dark':'light';accent(d);$('theme').innerHTML=ic(d?'sun':'moon')}
-const prefersDark=()=>document.documentElement.dataset.theme==='dark'||(document.documentElement.dataset.theme!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches);
+function setTheme(d){document.documentElement.dataset.theme=d?'dark':'light';applyDynamicTheme()}
 setTheme(false);
-$('theme').onclick=()=>setTheme(!prefersDark());
+$('theme').onclick=()=>setTheme(document.documentElement.dataset.theme!=='dark');
+
+/* ===== Firebase Auth & Firestore Realtime Sync ===== */
+function renderAccountMenu(){
+  const pop=$('pop'),av=$('av');
+  if(currentUser){
+    av.innerHTML=currentUser.photoURL?`<img src="${esc(currentUser.photoURL)}" alt="">`:esc((currentUser.displayName||currentUser.email||'U')[0].toUpperCase());
+    pop.innerHTML=`<div class="uinfo"><b>${esc(currentUser.displayName||'User')}</b><br>${esc(currentUser.email||'')}</div>
+      <a href="admin.html">Open Admin Panel</a>
+      <button id="signOutBtn">Sign out</button>`;
+  }else{
+    av.textContent='G';
+    pop.innerHTML=`<button id="googleSignInBtn">Sign in with Google</button><a href="admin.html">Open Admin Panel</a>`;
+  }
+}
+
+onAuthStateChanged(auth, async (user)=>{
+  currentUser=user;
+  renderAccountMenu();
+  if(user){
+    try{
+      await setDoc(doc(db,'users',user.uid),{
+        name:user.displayName||'Fontra User',
+        email:user.email||'',
+        role:'user',
+        st:'active',
+        lastSeen:serverTimestamp()
+      },{merge:true});
+    }catch(_){}
+  }
+});
+
+onSnapshot(doc(db,'config','main'),(snap)=>{
+  if(snap.exists()){
+    remoteSettings=Object.assign(remoteSettings,snap.data());
+    $('brandName').innerHTML=esc(remoteSettings.name||'Fontra')+'<i></i>';
+    const b=$('banner');
+    b.hidden=!(remoteSettings.bannerOn&&remoteSettings.banner);
+    b.textContent=remoteSettings.banner||'';
+    applyDynamicTheme();
+    route();
+  }
+});
+
+onSnapshot(collection(db,'fonts'),(snap)=>{
+  if(!snap.empty){
+    const loaded=[];
+    snap.forEach(d=>{
+      const x=d.data();
+      if(x.st==='published'){
+        loaded.push({
+          id:d.id,
+          n:x.n,
+          d:x.d||'Fontra Community',
+          c:x.c||'unicode-hindi',
+          t:Array.isArray(x.t)?x.t:[],
+          y:x.y||2026,
+          dl:x.dl||0,
+          x:x.x||(x.c==='latin'?EN:HI)
+        });
+      }
+    });
+    if(loaded.length)F=loaded;
+  }else{
+    F=[...DEFAULT_FONTS];
+  }
+  route();
+});
 
 /* ===== Render ===== */
 function list(){
   const q=st.q.trim().toLowerCase();
-  const r=F.filter(f=>scopeFn[st.scope](f)&&(st.chip==='all'||f.t.includes(st.chip))&&(!q||(f.n+' '+f.d+' '+f.t.join(' ')).toLowerCase().includes(q)));
+  const r=F.filter(f=>scopeFn[st.scope](f)&&(st.chip==='all'||(f.t||[]).includes(st.chip))&&(!q||(f.n+' '+(f.d||'')+' '+(f.t||[]).join(' ')).toLowerCase().includes(q)));
   if(st.sort==='n')return r.sort((a,b)=>a.n.localeCompare(b.n));
-  if(st.sort==='y')return r.sort((a,b)=>b.y-a.y);
-  return r.sort((a,b)=>b.dl-a.dl);
+  if(st.sort==='y')return r.sort((a,b)=>(b.y||0)-(a.y||0));
+  return r.sort((a,b)=>(b.dl||0)-(a.dl||0));
 }
 function render(){
   $('nav').innerHTML=NAV.map(([k,l,i])=>`<button class="ni ${st.scope===k?'on':''}" data-s="${k}"><span class="g">${IC[i]?ic(i):i}</span><span class="lb">${l}</span><span class="n">${F.filter(scopeFn[k]).length}</span></button>`).join('');
@@ -276,29 +363,16 @@ function render(){
   $('grid').className='grid'+(st.view==='l'?' list':'');
   $('vg').classList.toggle('on',st.view==='g');$('vl').classList.toggle('on',st.view==='l');
   $('clr').hidden=!st.q;
-  $('grid').innerHTML=r.length?r.map(f=>{const i=F.indexOf(f),on=fav.has(f.n);return `
-  <article class="card" data-i="${i}">
-    <div class="ch"><div><h2>${esc(f.n)}</h2></div>
-      <button class="ib fav ${on?'on':''}" data-a="fav" aria-pressed="${on}" aria-label="Favorite ${esc(f.n)}">${ic(on?'heartf':'heart')}</button></div>
-    <button class="pv" data-a="open" style="font-family:'${esc(f.n)}',sans-serif">${esc(f.x)}</button>
-    <div class="cf"><div><span class="badge">${f.c==='latin'?'Latin':'Unicode'}</span><span class="mono mut">${(WT[f.n]||[400]).length} styles · ${cp(f.dl)}</span></div></div>
-  </article>`}).join(''):`<div class="empty">${ic('search',48)}<h3>No fonts match your filters</h3><p>Try a different search or clear the filters.</p><button class="pill" id="rst">Reset filters</button></div>`;
+  $('grid').innerHTML=r.length?r.map(f=>{
+    const i=F.indexOf(f),on=fav.has(f.n),prevText=remoteSettings.prev||f.x;
+    return `<article class="card" data-i="${i}">
+      <div class="ch"><div><h2>${esc(f.n)}</h2></div>
+        <button class="ib fav ${on?'on':''}" data-a="fav" aria-pressed="${on}" aria-label="Favorite ${esc(f.n)}">${ic(on?'heartf':'heart')}</button></div>
+      <button class="pv" data-a="open" style="font-family:'${esc(f.n)}',sans-serif">${esc(prevText)}</button>
+      <div class="cf"><div><span class="badge">${esc(f.c)}</span><span class="mono mut">${(WT[f.n]||[400]).length} styles · ${cp(f.dl)}</span></div></div>
+    </article>`;
+  }).join(''):`<div class="empty">${ic('search',48)}<h3>No fonts match your filters</h3><p>Try a different search or clear the filters.</p><button class="pill" id="rst">Reset filters</button></div>`;
 }
-
-/* ===== Modal ===== */
-let cur=null;
-function openM(i){
-  cur=F[i];if(!cur)return;
-  $('mt').textContent=cur.n;$('ms').textContent=cur.d+' · OFL';$('mi').value=cur.x;
-  $('mp').style.fontFamily=`'${cur.n}',sans-serif`;$('mp').style.fontSize=$('mz').value+'px';
-  $('mp').textContent=cur.x;$('mc').textContent=css(cur);$('mdl').href=url(cur);
-  $('modal').classList.add('show');$('mi').focus();
-}
-const closeM=()=>$('modal').classList.remove('show');
-$('mi').oninput=e=>$('mp').textContent=e.target.value;
-$('mz').oninput=e=>$('mp').style.fontSize=e.target.value+'px';
-$('mcp').onclick=()=>cur&&copy(css(cur));
-$('mx').onclick=closeM;$('modal').onclick=e=>{if(e.target===$('modal'))closeM()};
 
 /* ===== Events ===== */
 $('grid').onclick=e=>{
@@ -306,8 +380,13 @@ $('grid').onclick=e=>{
   const c=e.target.closest('.card');if(!c)return;
   const f=F[c.dataset.i];if(!f)return;
   const b=e.target.closest('[data-a="fav"]');
-  if(b){e.stopPropagation();fav.has(f.n)?fav.delete(f.n):fav.add(f.n);toast(fav.has(f.n)?'Saved to favorites':'Removed from favorites');render()}
-  else location.hash=slug(f.n);
+  if(b){
+    e.stopPropagation();
+    fav.has(f.n)?fav.delete(f.n):fav.add(f.n);
+    try{localStorage.setItem('fontra-fav',JSON.stringify([...fav]))}catch(_){}
+    toast(fav.has(f.n)?'Saved to favorites':'Removed from favorites');
+    render();
+  }else location.hash=slug(f.n);
 };
 $('nav').onclick=e=>{const b=e.target.closest('[data-s]');if(b){st.scope=b.dataset.s;$('shell').classList.remove('open');if(location.hash)history.replaceState(null,'','#');route()}};
 $('chips').onclick=e=>{const b=e.target.closest('[data-c]');if(b){st.chip=b.dataset.c;render()}};
@@ -317,24 +396,53 @@ $('sort').onchange=e=>{st.sort=e.target.value;render()};
 $('vg').onclick=()=>{st.view='g';render()};$('vl').onclick=()=>{st.view='l';render()};
 $('menu').onclick=()=>matchMedia('(max-width:767px)').matches?$('shell').classList.toggle('open'):$('shell').classList.toggle('rail');
 $('scrim').onclick=()=>$('shell').classList.remove('open');
-$('up').onclick=()=>toast('Uploads need sign-in, which isn’t connected in this demo');
 $('help').onclick=()=>toast('Tip: press / or Ctrl+K to search, Esc to close');
 $('av').onclick=e=>{e.stopPropagation();$('pop').hidden=!$('pop').hidden};
-$('pop').onclick=e=>{if(e.target.dataset.demo!==undefined){$('pop').hidden=true;toast('Sign-in isn’t connected in this demo')}};
-document.addEventListener('click',e=>{if(!e.target.closest('.acts'))$('pop').hidden=true});
-document.addEventListener('keydown',e=>{
-  const typing=/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName);
-  if((e.key==='/'&&!typing)||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')){e.preventDefault();$('q').focus()}
-  if(e.key==='Escape'){closeM();$('pop').hidden=true;$('shell').classList.remove('open')}
-});
+$('pop').onclick=async e=>{
+  if(e.target.id==='googleSignInBtn'){
+    $('pop').hidden=true;
+    try{await signInWithPopup(auth,new GoogleAuthProvider());toast('Signed in with Google')}
+    catch(err){toast('Sign-in failed: '+(err.message||''))}
+  }else if(e.target.id==='signOutBtn'){
+    $('pop').hidden=true;
+    await signOut(auth);
+    toast('Signed out');
+  }
+};
+document.addEventListener('click',e=>{if(!e.target.closest('.acts'))$('pop').hidden=true;if(e.target===$('subModal'))$('subModal').classList.remove('show')});
 
-/* ===== Font detail page (route = #font-slug) ===== */
+/* ===== Submit Font Modal -> Firestore ===== */
+$('up').onclick=()=>{
+  if(remoteSettings.uploads===false)return toast('Uploads are currently disabled by Admin');
+  if(!currentUser)return toast('Please sign in with Google first to submit a font');
+  $('subModal').classList.add('show');
+  $('subName').focus();
+};
+$('subClose').onclick=()=>$('subModal').classList.remove('show');
+$('subSend').onclick=async()=>{
+  const n=$('subName').value.trim(),enc=$('subEnc').value,file=$('subFile').value.trim();
+  if(!n||!file)return toast('Enter both font name and file URL/name');
+  try{
+    await addDoc(collection(db,'submissions'),{
+      n,enc,file,
+      by:currentUser.displayName||currentUser.email||'User',
+      uid:currentUser.uid,
+      st:'pending',
+      createdAt:serverTimestamp()
+    });
+    $('subName').value='';$('subFile').value='';
+    $('subModal').classList.remove('show');
+    toast('Submitted! Waiting for Admin approval.');
+  }catch(err){toast('Submission failed: '+(err.message||''))}
+};
+
+/* ===== Font detail page ===== */
 function detail(f){
   const wts=WT[f.n]||[400],ff=`font-family:'${esc(f.n)}',sans-serif`,dev=f.c!=='latin',on=fav.has(f.n);
   $('detail').innerHTML=`
   <a class="back" href="#">${ic('back')}All fonts</a>
   <div class="dh"><div><h1 style="${ff}">${esc(f.n)}</h1>
-    <p class="mut"><span class="badge">${dev?'Unicode':'Latin'}</span><span class="mono">${wts.length} styles · OFL license</span></p></div>
+    <p class="mut"><span class="badge">${esc(f.c)}</span><span class="mono">${wts.length} styles · OFL license</span></p></div>
     <div class="dact"><button class="ib fav ${on?'on':''}" id="dfav" aria-label="Favorite">${ic(on?'heartf':'heart')}</button>
       <button class="pill o" id="dcp">${ic('copy')}Copy CSS</button>
       <button class="pill" id="dget"><span>${cart.includes(f.n)?'Added to bag':'Get font'}</span></button></div></div>
@@ -359,43 +467,38 @@ function route(){
   const f=h?F.find(x=>slug(x.n)===h):null;
   $('detail').hidden=!f;$('listv').hidden=!!f;
   if(f){detail(f);document.title=f.n+' – Fontra'}
-  else{document.title='Fontra – Font Library';render()}
-  scrollTo(0,0);
+  else{document.title=(remoteSettings.name||'Fontra')+' – Font Library';render()}
 }
 
-/* ===== Bag (cart) + Fontra.zip ===== */
+/* ===== Bag + ZIP + Firestore Download Count ===== */
 $('bagi').innerHTML=ic('bag',24);
-let cart=[];try{cart=JSON.parse(localStorage.getItem('fontra-bag')||'[]').filter(n=>F.some(f=>f.n===n))}catch(e){}
-let DL=null;try{if(window.claude&&typeof window.claude.use==='function')window.claude.use('downloads').then(d=>{DL=d},()=>{})}catch(e){}
+let cart=[];try{cart=JSON.parse(localStorage.getItem('fontra-bag')||'[]')}catch(e){}
 function bagUi(){const c=$('bc');c.hidden=!cart.length;c.textContent=cart.length;try{localStorage.setItem('fontra-bag',JSON.stringify(cart))}catch(e){}}
 function addBag(f){
   if(cart.includes(f.n))toast('Already in your bag');
   else{cart.push(f.n);bagUi();toast('Added to bag')}
   if($('dget'))$('dget').lastElementChild.textContent='Added to bag';
 }
-function triggerBrowserDownload(blob,filename){
-  const a=document.createElement('a');
-  const href=URL.createObjectURL(blob);
-  a.href=href;a.download=filename;document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(href),1500);
-}
 $('bag').onclick=async()=>{
   if(!cart.length)return toast('Your bag is empty. Open a font and tap Get font.');
-  if(!window.JSZip)return toast('Zip tool didn’t load. Check your connection and try again.');
+  if(!window.JSZip)return toast('Zip tool didn’t load. Check your connection.');
   const z=new JSZip();
-  cart.forEach(n=>{
+  for(const n of cart){
     const f=F.find(x=>x.n===n);
-    if(f)z.folder(n).file('install.txt',`${n}\nLicense: OFL\n\nGet the font files: ${url(f)}\n\nUse on the web:\n${css(f)}\n`);
-  });
-  const blob=await z.generateAsync({type:'blob'});
-  if(DL){
-    try{await DL.save({filename:'Fontra.zip',data:blob});return toast('Fontra.zip saved')}
-    catch(e){if(e&&e.code==='declined')return}
+    if(f){
+      z.folder(n).file('install.txt',`${n}\nLicense: OFL\n\nGet the font files: ${url(f)}\n\nUse on the web:\n${css(f)}\n`);
+      if(f.id){try{await updateDoc(doc(db,'fonts',f.id),{dl:increment(1)})}catch(_){}}
+    }
   }
-  triggerBrowserDownload(blob,'Fontra.zip');
+  const blob=await z.generateAsync({type:'blob'});
+  const a=document.createElement('a');
+  const href=URL.createObjectURL(blob);
+  a.href=href;a.download='Fontra.zip';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(href),1500);
   toast('Fontra.zip downloaded');
 };
 
+renderAccountMenu();
 bagUi();
 addEventListener('hashchange',route);
 route();
