@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fontra – Font Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono&family=Noto+Sans+Devanagari:wght@400;700&family=Tiro+Devanagari+Hindi&family=Hind:wght@300;400;500;600;700&family=Mukta:wght@300;400;500;600;700&family=Yatra+One&family=Kalam&family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+<style>
+/* ===== Design tokens (light) ===== */
+:root{--bg-app:#fff;--bg-surface:#fff;--bg-surface-container:#f0f4f9;--bg-hover:#e4e9f1;--text-primary:#1f1f1f;--text-secondary:#5f6368;--border-subtle:#dadce0;--accent-primary:#0b57d0;--accent-container:#d3e3fd;--accent-on-container:#041e49;--on-accent:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+/* ===== Dark ===== */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg-app:#131314;--bg-surface:#1e1f20;--bg-surface-container:#282a2c;--bg-hover:#333537;--text-primary:#e3e3e3;--text-secondary:#9aa0a6;--border-subtle:#3c4043;--accent-primary:#a8c7fa;--accent-container:#0842a0;--accent-on-container:#d3e3fd;--on-accent:#062e6f}}
+:root[data-theme="dark"]{--bg-app:#131314;--bg-surface:#1e1f20;--bg-surface-container:#282a2c;--bg-hover:#333537;--text-primary:#e3e3e3;--text-secondary:#9aa0a6;--border-subtle:#3c4043;--accent-primary:#a8c7fa;--accent-container:#0842a0;--accent-on-container:#d3e3fd;--on-accent:#062e6f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg-app);color:var(--text-primary);font:14px/1.5 Inter,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg-app);z-index:60}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--accent-primary);outline-offset:2px}
+.mono{font-family:"JetBrains Mono",monospace;font-size:12px}
+.mut{color:var(--text-secondary)}
+/* ===== Top app bar ===== */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;min-height:64px;background:var(--bg-app);display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 16px}
+.ib{width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;color:var(--text-secondary)}
+.ib:hover{background:var(--bg-hover);color:var(--text-primary)}
+.logo{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--text-primary)}
+.lt{font:28px/1 Anton,sans-serif;letter-spacing:.03em;text-transform:uppercase}
+.lt i{display:inline-block;width:6px;height:6px;background:currentColor;margin-left:2px}
+.search{flex:1;max-width:640px;margin:0 auto;display:flex;align-items:center;gap:8px;background:var(--bg-surface-container);border-radius:9999px;padding:0 8px 0 16px;height:48px;border:1px solid transparent}
+.search:focus-within{background:var(--bg-surface);border-color:var(--accent-primary)}
+.search input{flex:1;min-width:0;background:none;border:0;outline:0;height:100%}
+.search .ib{width:32px;height:32px}
+kbd{font:12px "JetBrains Mono",monospace;border:1px solid var(--border-subtle);border-radius:6px;padding:0 6px;color:var(--text-secondary)}
+.acts{display:flex;align-items:center;gap:4px;position:relative}
+.av{width:32px;height:32px;border-radius:50%;background:var(--accent-container);color:var(--accent-on-container);font-weight:600}
+.pop{position:absolute;right:0;top:48px;background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:16px;padding:8px;min-width:220px;z-index:55}
+.pop button{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:12px}
+.pop button:hover{background:var(--bg-hover)}
+/* ===== Shell / sidebar ===== */
+.shell{display:grid;grid-template-columns:256px minmax(0,1fr);transition:grid-template-columns .2s}
+.shell.rail{grid-template-columns:72px minmax(0,1fr)}
+aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + 64px);align-self:start;padding:8px 12px;display:flex;flex-direction:column;gap:12px}
+.cta{display:flex;align-items:center;gap:12px;height:56px;padding:0 20px;border-radius:9999px;background:var(--accent-container);color:var(--accent-on-container);font-weight:500;width:max-content;transition:box-shadow .2s}
+.cta:hover{box-shadow:0 1px 6px rgba(0,0,0,.25)}
+.ni{display:flex;align-items:center;gap:12px;height:44px;padding:0 16px;border-radius:9999px;width:100%;text-align:left;color:var(--text-primary)}
+.ni:hover{background:var(--bg-hover)}
+.ni.on{background:var(--accent-container);color:var(--accent-on-container);font-weight:600}
+.ni .g{width:20px;text-align:center;font-weight:600;flex:none;display:flex;justify-content:center}
+.ni .n{margin-left:auto;font-size:12px}
+.rail .lb,.rail .ni .n{display:none}
+.rail .cta{padding:0;width:56px;justify-content:center}.rail .ni{padding:0;justify-content:center}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .2s;z-index:70}
+/* ===== Main ===== */
+main{padding:8px 16px 40px;min-width:0}
+h1{font-size:24px;font-weight:500;margin:4px 0 12px}
+.tool{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-bottom:16px}
+.chips{display:flex;gap:8px;overflow-x:auto;max-width:100%;padding-bottom:4px}
+.chip{border:1px solid var(--border-subtle);border-radius:9999px;padding:6px 16px;white-space:nowrap;font-weight:500}
+.chip:hover{background:var(--bg-hover)}
+.chip.on{background:var(--accent-container);color:var(--accent-on-container);border-color:transparent}
+.ctl{display:flex;align-items:center;gap:12px}
+.ctl select{background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:9999px;padding:6px 12px}
+.seg{display:flex;border:1px solid var(--border-subtle);border-radius:9999px;overflow:hidden}
+.seg button{width:40px;height:34px;display:flex;align-items:center;justify-content:center;color:var(--text-secondary)}
+.seg .on{background:var(--accent-container);color:var(--accent-on-container)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.card{background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:16px;min-width:0;transition:border-color .15s;cursor:pointer}
+.card:hover{border-color:var(--accent-primary)}
+.ch{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.card h2{font-size:16px;font-weight:500}
+.fav.on{color:#d93025}
+.pv{display:block;flex:1;width:100%;text-align:left;font-size:30px;line-height:1.4;padding:0;color:var(--text-primary);overflow-wrap:anywhere}
+.cf{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.badge{display:inline-block;font-size:11px;font-weight:600;padding:1px 8px;border-radius:9999px;background:var(--accent-container);color:var(--accent-on-container);margin-right:6px}
+.list{grid-template-columns:1fr}
+.list .card{flex-direction:row;align-items:center;gap:16px}
+.list .ch{width:210px;flex:none}.list .pv{flex:1}
+.empty{grid-column:1/-1;text-align:center;padding:56px 16px;color:var(--text-secondary)}
+.empty svg{width:48px;height:48px;opacity:.6}.empty h3{color:var(--text-primary);font-weight:500;margin:12px 0 4px;font-size:16px}
+.pill{background:var(--accent-primary);color:var(--on-accent);border-radius:9999px;padding:10px 24px;font-weight:500;display:inline-flex;gap:8px;align-items:center;text-decoration:none;margin-top:16px}
+.pill.o{background:none;color:var(--accent-primary);border:1px solid var(--border-subtle)}
+/* ===== Font detail page ===== */
+.bag{position:relative;color:var(--text-primary)}
+.bag b{position:absolute;top:2px;right:0;min-width:18px;height:18px;border-radius:9px;background:var(--accent-primary);color:var(--on-accent);font:600 11px/18px Inter,sans-serif;text-align:center;padding:0 4px}
+.back{display:inline-flex;align-items:center;gap:8px;color:var(--accent-primary);font-weight:500;text-decoration:none;padding:6px 0;margin-bottom:8px}
+.dh{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.dh h1{font-size:clamp(36px,8vw,64px);line-height:1.15;font-weight:400;margin:0 0 8px}
+.dact{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.dact .pill{margin:0}
+.sec{border-top:1px solid var(--border-subtle);padding:24px 0}
+.sec h2{font-size:18px;font-weight:500;margin-bottom:16px}
+.tester>input[type=text]{width:100%;border:1px solid var(--border-subtle);border-radius:9999px;padding:10px 16px;background:var(--bg-surface);margin-bottom:12px}
+.tctl{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.tctl input[type=range]{flex:1;min-width:140px}
+#dp{line-height:1.3;overflow-wrap:anywhere;min-height:1.3em}
+.sty{padding:10px 0;overflow-wrap:anywhere}
+.sty .mono{display:block;margin-bottom:4px;color:var(--text-secondary)}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.gl span{border:1px solid var(--border-subtle);border-radius:12px;text-align:center;padding:10px 0;font-size:28px;line-height:1.3}
+/* ===== Toast + modal ===== */
+#toast{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:90;background:#303030;color:#fff;padding:12px 20px;border-radius:8px;transform:translateY(24px);opacity:0;pointer-events:none;transition:.2s}
+#toast.show{transform:none;opacity:1}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:80}
+.modal.show{opacity:1;pointer-events:auto}
+.dlg{background:var(--bg-surface);border-radius:24px;padding:24px;width:min(640px,100%);max-height:100%;overflow:auto;transform:translateY(16px) scale(.98);transition:transform .2s}
+.modal.show .dlg{transform:none}
+.dlg input[type=text]{width:100%;border:1px solid var(--border-subtle);border-radius:9999px;padding:10px 16px;background:var(--bg-surface);margin:12px 0 8px}
+#mp{padding:12px 0;line-height:1.3;overflow-wrap:anywhere}
+pre{background:var(--bg-surface-container);border-radius:12px;padding:12px;overflow-x:auto;margin-top:12px}
+/* ===== Responsive ===== */
+@media (max-width:767px){
+ .shell,.shell.rail{grid-template-columns:minmax(0,1fr)}
+ aside{position:fixed;left:0;top:0;bottom:0;width:280px;background:var(--bg-surface);z-index:75;padding:calc(16px + env(safe-area-inset-top,0px)) 12px 16px;transform:translateX(-100%);transition:transform .2s;border-radius:0 24px 24px 0}
+ .shell.open aside{transform:none}.shell.open .scrim{opacity:1;pointer-events:auto}
+ .shell.rail .lb,.shell.rail .ni .n{display:inline}.shell.rail .cta{padding:0 20px;width:max-content}.shell.rail .ni{padding:0 16px;justify-content:flex-start}
+ .search{order:5;flex-basis:100%;max-width:none}.search kbd{display:none}.acts{margin-left:auto}
+ .list .card{flex-wrap:wrap}.list .ch{width:100%}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="ib" id="menu" aria-label="Main menu"><span data-i="menu"></span></button>
+  <a class="logo" href="#" aria-label="Fontra"><span class="lt">Fontra<i></i></span></a>
+  <label class="search"><span data-i="search" class="mut"></span><input id="q" type="text" placeholder="Search fonts, designers, tags" aria-label="Search fonts"><button class="ib" id="clr" aria-label="Clear search" hidden><span data-i="close"></span></button><kbd>/</kbd></label>
+  <div class="acts">
+    <button class="ib bag" id="bag" aria-label="Open bag and download fonts"><span id="bagi"></span><b id="bc" hidden>0</b></button>
+    <button class="ib" id="theme" aria-label="Toggle theme"></button>
+    <button class="ib" id="help" aria-label="Help"><span data-i="help"></span></button>
+    <button class="av" id="av" aria-label="Account menu">G</button>
+    <div class="pop" id="pop" hidden><button data-demo>Sign in with Google</button><button data-demo>Sign in with GitHub</button><button data-demo>Settings</button></div>
+  </div>
+</header>
+
+<div class="shell" id="shell">
+  <aside id="side">
+    <button class="cta" id="up"><span data-i="add"></span><span class="lb">Upload font</span></button>
+    <nav id="nav"></nav>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <main>
+    <section id="detail" hidden></section>
+    <div id="listv">
+    <h1 id="title">Explore fonts</h1>
+    <div class="tool">
+      <div class="chips" id="chips"></div>
+      <div class="ctl">
+        <span class="mut" id="cnt"></span>
+        <select id="sort" aria-label="Sort"><option value="d">Most downloaded</option><option value="y">Newest</option><option value="n">A–Z</option></select>
+        <div class="seg"><button id="vg" class="on" aria-label="Grid view"><span data-i="grid"></span></button><button id="vl" aria-label="List view"><span data-i="list"></span></button></div>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+    </div>
+  </main>
+</div>
+
+<div id="toast" role="status"></div>
+<div class="modal" id="modal"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="ch"><div><h2 id="mt"></h2><p class="mut" id="ms"></p></div><button class="ib" id="mx" aria-label="Close"><span data-i="close"></span></button></div>
+  <input type="text" id="mi" aria-label="Preview text">
+  <input type="range" id="mz" min="20" max="96" value="48" aria-label="Size" style="width:100%">
+  <div id="mp"></div>
+  <pre class="mono" id="mc"></pre>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="pill" id="mcp"><span data-i="copy"></span>Copy CSS</button><a class="pill o" id="mdl" target="_blank" rel="noopener"><span data-i="dl"></span>Download</a></div>
+</div></div>
+
+<script>
+/* ===== Icons (Material paths) ===== */
+const IC={
+  menu:'M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z',
+  search:'M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z',
+  close:'M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z',
+  help:'M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z',
+  add:'M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z',
+  home:'M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z',
+  heart:'M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z',
+  heartf:'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z',
+  dl:'M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z',
+  copy:'M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z',
+  grid:'M3 3v8h8V3H3zm6 6H5V5h4v4zm-6 4v8h8v-8H3zm6 6H5v-4h4v4zm4-16v8h8V3h-8zm6 6h-4V5h4v4zm-6 4v8h8v-8h-8zm6 6h-4v-4h4v4z',
+  list:'M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z',
+  sun:'M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8-5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm-1 16.95h2V19.5h-2v2.95zm-7.45-3.91l1.41 1.41 1.79-1.8-1.41-1.41-1.79 1.8z',
+  moon:'M12 3a9 9 0 109 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 01-4.4 2.26 5.403 5.403 0 01-3.14-9.8c-.44-.06-.9-.1-1.36-.1z',
+  back:'M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z',
+  bag:'M18 6h-2c0-2.21-1.79-4-4-4S8 3.79 8 6H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-8 4c0 .55-.45 1-1 1s-1-.45-1-1V8h2v2zm2-6c1.1 0 2 .9 2 2h-4c0-1.1.9-2 2-2zm4 6c0 .55-.45 1-1 1s-1-.45-1-1V8h2v2z'
+};
+const ic=(n,s=20)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true"><path fill="currentColor" d="${IC[n]}"/></svg>`;
+document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=ic(e.dataset.i));
+
+/* ===== Data & Constants (ordered before render to avoid TDZ) ===== */
+const HI='हिंदी टाइपिंग और सुंदर देवनागरी लिपि',EN='Quick brown fox jumps over the lazy dog';
+const F=[
+ {n:'Noto Sans Devanagari',d:'Google / Noto',c:'unicode-hindi',t:['sans','hindi','marathi'],y:2018,dl:48200,w:9,x:HI},
+ {n:'Tiro Devanagari Hindi',d:'Tiro Typeworks',c:'unicode-hindi',t:['serif','hindi','newspaper'],y:2020,dl:9400,w:2,x:HI},
+ {n:'Hind',d:'Indian Type Foundry',c:'unicode-hindi',t:['sans','hindi','typing'],y:2014,dl:31500,w:5,x:HI},
+ {n:'Mukta',d:'Ek Type',c:'unicode-hindi',t:['sans','hindi','marathi'],y:2015,dl:22800,w:7,x:HI},
+ {n:'Yatra One',d:'Catharsis Fonts',c:'unicode-hindi',t:['display','hindi','wedding'],y:2016,dl:12100,w:1,x:'शुभ विवाह · श्री गणेशाय नमः'},
+ {n:'Kalam',d:'Indian Type Foundry',c:'unicode-hindi',t:['handwriting','hindi'],y:2016,dl:17600,w:3,x:'नमस्ते, आपका स्वागत है'},
+ {n:'Poppins',d:'Indian Type Foundry',c:'latin',t:['sans','geometric'],y:2014,dl:96000,w:18,x:EN},
+ {n:'Playfair Display',d:'Claus Eggers Sørensen',c:'latin',t:['serif','display'],y:2012,dl:54300,w:12,x:EN}
+];
+const WT={'Noto Sans Devanagari':[400,700],'Hind':[300,400,500,600,700],'Mukta':[300,400,500,600,700],'Poppins':[300,400,500,600,700],'Playfair Display':[400,700]};
+const WN={300:'Light',400:'Regular',500:'Medium',600:'SemiBold',700:'Bold'};
+const DEV='अ आ इ ई उ ऊ ऋ ए ऐ ओ औ अं अः क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल व श ष स ह क्ष त्र ज्ञ श्र ◌ा ◌ि ◌ी ◌ु ◌ू ◌े ◌ै ◌ो ◌ौ ◌ं ◌ः ० १ २ ३ ४ ५ ६ ७ ८ ९'.split(' ');
+const LAT=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789&!?@#$%'];
+const NAV=[['all','Explore','home'],['fav','Favorites','heart'],['hi','Hindi fonts','अ'],['lat','Latin fonts','A']];
+const CH=[['all','All'],['sans','Sans'],['serif','Serif'],['display','Display'],['handwriting','Handwriting']];
+const scopeFn={all:()=>true,fav:f=>fav.has(f.n),hi:f=>f.c==='unicode-hindi',lat:f=>f.c==='latin'};
+const st={scope:'all',chip:'all',q:'',sort:'d',view:'g'},fav=new Set(['Hind']);
+const $=id=>document.getElementById(id),cp=n=>new Intl.NumberFormat('en',{notation:'compact'}).format(n);
+const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const url=f=>'https://fonts.google.com/specimen/'+encodeURIComponent(f.n).replace(/%20/g,'+');
+const css=f=>`<link href="https://fonts.googleapis.com/css2?family=${encodeURIComponent(f.n).replace(/%20/g,'+')}&display=swap" rel="stylesheet">\nfont-family: '${f.n}', sans-serif;`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ===== Toast ===== */
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2400)}
+async function copy(s){try{await navigator.clipboard.writeText(s);toast('Copied to clipboard')}catch(e){toast('Couldn’t copy. Select the text and copy it manually.')}}
+
+/* ===== Theme (syncs with Admin settings if present) ===== */
+const TH=[
+['Blue','#0b57d0','#d3e3fd','#041e49','#fff','#a8c7fa','#0842a0','#d3e3fd','#062e6f'],
+['Teal','#006a6a','#9cf1f0','#002020','#fff','#80d5d4','#004f50','#9cf1f0','#003737'],
+['Green','#1e6b3a','#a6f4b4','#00210c','#fff','#8bd99b','#00531f','#a6f4b4','#003913'],
+['Purple','#6750a4','#eaddff','#21005d','#fff','#d0bcff','#4f378b','#eaddff','#381e72'],
+['Rose','#b0275f','#ffd9e3','#3e001d','#fff','#ffb1c8','#8d0f48','#ffd9e3','#650032'],
+['Orange','#9c4400','#ffdbc9','#331200','#fff','#ffb68e','#763300','#ffdbc9','#532200'],
+['Red','#b3261e','#ffdad6','#410002','#fff','#ffb4ab','#93000a','#ffdad6','#690005'],
+['Indigo','#4355b9','#dde1ff','#00105c','#fff','#b8c3ff','#2b3ca0','#dde1ff','#0b1d80'],
+['Cyan','#00677e','#b4ebff','#001f28','#fff','#5fd4f4','#004e5f','#b4ebff','#003543'],
+['Olive','#5b6300','#dfe97c','#1a1d00','#fff','#c3cd5f','#434b00','#dfe97c','#2d3300'],
+['Amber','#805600','#ffddae','#281800','#fff','#f9bd5b','#604000','#ffddae','#442b00'],
+['Magenta','#9a25ae','#fcd7ff','#35003f','#fff','#f3aeff','#78008d','#fcd7ff','#570066'],
+['Brown','#7a5546','#ffdbcc','#2d1409','#fff','#e6bead','#5e3f31','#ffdbcc','#442a1e'],
+['Sky','#0061a4','#d1e4ff','#001d36','#fff','#9ecaff','#00497d','#d1e4ff','#003258'],
+['Mint','#006c4c','#89f8c7','#002114','#fff','#6cdbac','#005138','#89f8c7','#003826']
+];
+function pickPalette(){
+  try{
+    const raw=JSON.parse(localStorage.getItem('fontra-admin')||'null');
+    if(raw&&raw.set&&raw.set.mode==='fixed'){
+      const found=TH.find(x=>x[0]===raw.set.accent);
+      if(found)return found;
+    }
+  }catch(e){}
+  return TH[Math.floor(Math.random()*TH.length)];
+}
+const T=pickPalette();
+function accent(d){const a=d?T.slice(5):T.slice(1,5),s=document.documentElement.style;['--accent-primary','--accent-container','--accent-on-container','--on-accent'].forEach((k,i)=>s.setProperty(k,a[i]))}
+function setTheme(d){document.documentElement.dataset.theme=d?'dark':'light';accent(d);$('theme').innerHTML=ic(d?'sun':'moon')}
+const prefersDark=()=>document.documentElement.dataset.theme==='dark'||(document.documentElement.dataset.theme!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches);
+setTheme(false);
+$('theme').onclick=()=>setTheme(!prefersDark());
+
+/* ===== Render ===== */
+function list(){
+  const q=st.q.trim().toLowerCase();
+  const r=F.filter(f=>scopeFn[st.scope](f)&&(st.chip==='all'||f.t.includes(st.chip))&&(!q||(f.n+' '+f.d+' '+f.t.join(' ')).toLowerCase().includes(q)));
+  if(st.sort==='n')return r.sort((a,b)=>a.n.localeCompare(b.n));
+  if(st.sort==='y')return r.sort((a,b)=>b.y-a.y);
+  return r.sort((a,b)=>b.dl-a.dl);
+}
+function render(){
+  $('nav').innerHTML=NAV.map(([k,l,i])=>`<button class="ni ${st.scope===k?'on':''}" data-s="${k}"><span class="g">${IC[i]?ic(i):i}</span><span class="lb">${l}</span><span class="n">${F.filter(scopeFn[k]).length}</span></button>`).join('');
+  $('chips').innerHTML=CH.map(([k,l])=>`<button class="chip ${st.chip===k?'on':''}" data-c="${k}">${l}</button>`).join('');
+  const navItem=NAV.find(n=>n[0]===st.scope);
+  $('title').textContent=!navItem||navItem[1]==='Explore'?'Explore fonts':navItem[1];
+  const r=list();$('cnt').textContent=r.length+(r.length===1?' font':' fonts');
+  $('grid').className='grid'+(st.view==='l'?' list':'');
+  $('vg').classList.toggle('on',st.view==='g');$('vl').classList.toggle('on',st.view==='l');
+  $('clr').hidden=!st.q;
+  $('grid').innerHTML=r.length?r.map(f=>{const i=F.indexOf(f),on=fav.has(f.n);return `
+  <article class="card" data-i="${i}">
+    <div class="ch"><div><h2>${esc(f.n)}</h2></div>
+      <button class="ib fav ${on?'on':''}" data-a="fav" aria-pressed="${on}" aria-label="Favorite ${esc(f.n)}">${ic(on?'heartf':'heart')}</button></div>
+    <button class="pv" data-a="open" style="font-family:'${esc(f.n)}',sans-serif">${esc(f.x)}</button>
+    <div class="cf"><div><span class="badge">${f.c==='latin'?'Latin':'Unicode'}</span><span class="mono mut">${(WT[f.n]||[400]).length} styles · ${cp(f.dl)}</span></div></div>
+  </article>`}).join(''):`<div class="empty">${ic('search',48)}<h3>No fonts match your filters</h3><p>Try a different search or clear the filters.</p><button class="pill" id="rst">Reset filters</button></div>`;
+}
+
+/* ===== Modal ===== */
+let cur=null;
+function openM(i){
+  cur=F[i];if(!cur)return;
+  $('mt').textContent=cur.n;$('ms').textContent=cur.d+' · OFL';$('mi').value=cur.x;
+  $('mp').style.fontFamily=`'${cur.n}',sans-serif`;$('mp').style.fontSize=$('mz').value+'px';
+  $('mp').textContent=cur.x;$('mc').textContent=css(cur);$('mdl').href=url(cur);
+  $('modal').classList.add('show');$('mi').focus();
+}
+const closeM=()=>$('modal').classList.remove('show');
+$('mi').oninput=e=>$('mp').textContent=e.target.value;
+$('mz').oninput=e=>$('mp').style.fontSize=e.target.value+'px';
+$('mcp').onclick=()=>cur&&copy(css(cur));
+$('mx').onclick=closeM;$('modal').onclick=e=>{if(e.target===$('modal'))closeM()};
+
+/* ===== Events ===== */
+$('grid').onclick=e=>{
+  if(e.target.id==='rst'||e.target.closest('#rst')){Object.assign(st,{scope:'all',chip:'all',q:''});$('q').value='';return render()}
+  const c=e.target.closest('.card');if(!c)return;
+  const f=F[c.dataset.i];if(!f)return;
+  const b=e.target.closest('[data-a="fav"]');
+  if(b){e.stopPropagation();fav.has(f.n)?fav.delete(f.n):fav.add(f.n);toast(fav.has(f.n)?'Saved to favorites':'Removed from favorites');render()}
+  else location.hash=slug(f.n);
+};
+$('nav').onclick=e=>{const b=e.target.closest('[data-s]');if(b){st.scope=b.dataset.s;$('shell').classList.remove('open');if(location.hash)history.replaceState(null,'','#');route()}};
+$('chips').onclick=e=>{const b=e.target.closest('[data-c]');if(b){st.chip=b.dataset.c;render()}};
+$('q').oninput=e=>{st.q=e.target.value;if(location.hash)history.replaceState(null,'','#');route()};
+$('clr').onclick=()=>{st.q='';$('q').value='';render();$('q').focus()};
+$('sort').onchange=e=>{st.sort=e.target.value;render()};
+$('vg').onclick=()=>{st.view='g';render()};$('vl').onclick=()=>{st.view='l';render()};
+$('menu').onclick=()=>matchMedia('(max-width:767px)').matches?$('shell').classList.toggle('open'):$('shell').classList.toggle('rail');
+$('scrim').onclick=()=>$('shell').classList.remove('open');
+$('up').onclick=()=>toast('Uploads need sign-in, which isn’t connected in this demo');
+$('help').onclick=()=>toast('Tip: press / or Ctrl+K to search, Esc to close');
+$('av').onclick=e=>{e.stopPropagation();$('pop').hidden=!$('pop').hidden};
+$('pop').onclick=e=>{if(e.target.dataset.demo!==undefined){$('pop').hidden=true;toast('Sign-in isn’t connected in this demo')}};
+document.addEventListener('click',e=>{if(!e.target.closest('.acts'))$('pop').hidden=true});
+document.addEventListener('keydown',e=>{
+  const typing=/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName);
+  if((e.key==='/'&&!typing)||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')){e.preventDefault();$('q').focus()}
+  if(e.key==='Escape'){closeM();$('pop').hidden=true;$('shell').classList.remove('open')}
+});
+
+/* ===== Font detail page (route = #font-slug) ===== */
+function detail(f){
+  const wts=WT[f.n]||[400],ff=`font-family:'${esc(f.n)}',sans-serif`,dev=f.c!=='latin',on=fav.has(f.n);
+  $('detail').innerHTML=`
+  <a class="back" href="#">${ic('back')}All fonts</a>
+  <div class="dh"><div><h1 style="${ff}">${esc(f.n)}</h1>
+    <p class="mut"><span class="badge">${dev?'Unicode':'Latin'}</span><span class="mono">${wts.length} styles · OFL license</span></p></div>
+    <div class="dact"><button class="ib fav ${on?'on':''}" id="dfav" aria-label="Favorite">${ic(on?'heartf':'heart')}</button>
+      <button class="pill o" id="dcp">${ic('copy')}Copy CSS</button>
+      <button class="pill" id="dget"><span>${cart.includes(f.n)?'Added to bag':'Get font'}</span></button></div></div>
+  <section class="sec tester"><h2>Type tester</h2>
+    <input type="text" id="dt" value="${esc(f.x)}" aria-label="Preview text">
+    <div class="tctl"><span class="chips" id="dw">${wts.map(w=>`<button class="chip ${w===400?'on':''}" data-w="${w}">${WN[w]||w}</button>`).join('')}</span>
+      <input type="range" id="dz" min="16" max="120" value="56" aria-label="Size"><span class="mono" id="dzv">56px</span></div>
+    <div id="dp" style="${ff};font-size:56px;font-weight:400">${esc(f.x)}</div></section>
+  <section class="sec"><h2>Styles</h2>${wts.map(w=>`<div class="sty"><span class="mono">${WN[w]||w} ${w}</span><div style="${ff};font-weight:${w};font-size:32px;line-height:1.35">${esc(f.x)}</div></div>`).join('')}</section>
+  <section class="sec"><h2>Waterfall</h2>${[14,20,28,40,56,72].map(s=>`<div class="sty"><span class="mono">${s}px</span><div style="${ff};font-size:${s}px;line-height:1.35">${esc(f.x)}</div></div>`).join('')}</section>
+  <section class="sec"><h2>Glyphs</h2><div class="gl" style="${ff}">${(dev?DEV:LAT).map(g=>`<span>${esc(g)}</span>`).join('')}</div></section>
+  <section class="sec"><h2>Use on the web</h2><pre class="mono">${css(f).replace(/</g,'&lt;').replace(/>/g,'&gt;')}</pre></section>`;
+  $('dt').oninput=e=>$('dp').textContent=e.target.value;
+  $('dz').oninput=e=>{$('dp').style.fontSize=e.target.value+'px';$('dzv').textContent=e.target.value+'px'};
+  $('dw').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;$('dp').style.fontWeight=b.dataset.w;[...$('dw').children].forEach(c=>c.classList.toggle('on',c===b))};
+  $('dcp').onclick=()=>copy(css(f));
+  $('dget').onclick=()=>addBag(f);
+  $('dfav').onclick=()=>{fav.has(f.n)?fav.delete(f.n):fav.add(f.n);toast(fav.has(f.n)?'Saved to favorites':'Removed from favorites');detail(f)};
+}
+function route(){
+  const h=location.hash.replace(/^#/,'');
+  const f=h?F.find(x=>slug(x.n)===h):null;
+  $('detail').hidden=!f;$('listv').hidden=!!f;
+  if(f){detail(f);document.title=f.n+' – Fontra'}
+  else{document.title='Fontra – Font Library';render()}
+  scrollTo(0,0);
+}
+
+/* ===== Bag (cart) + Fontra.zip ===== */
+$('bagi').innerHTML=ic('bag',24);
+let cart=[];try{cart=JSON.parse(localStorage.getItem('fontra-bag')||'[]').filter(n=>F.some(f=>f.n===n))}catch(e){}
+let DL=null;try{if(window.claude&&typeof window.claude.use==='function')window.claude.use('downloads').then(d=>{DL=d},()=>{})}catch(e){}
+function bagUi(){const c=$('bc');c.hidden=!cart.length;c.textContent=cart.length;try{localStorage.setItem('fontra-bag',JSON.stringify(cart))}catch(e){}}
+function addBag(f){
+  if(cart.includes(f.n))toast('Already in your bag');
+  else{cart.push(f.n);bagUi();toast('Added to bag')}
+  if($('dget'))$('dget').lastElementChild.textContent='Added to bag';
+}
+function triggerBrowserDownload(blob,filename){
+  const a=document.createElement('a');
+  const href=URL.createObjectURL(blob);
+  a.href=href;a.download=filename;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(href),1500);
+}
+$('bag').onclick=async()=>{
+  if(!cart.length)return toast('Your bag is empty. Open a font and tap Get font.');
+  if(!window.JSZip)return toast('Zip tool didn’t load. Check your connection and try again.');
+  const z=new JSZip();
+  cart.forEach(n=>{
+    const f=F.find(x=>x.n===n);
+    if(f)z.folder(n).file('install.txt',`${n}\nLicense: OFL\n\nGet the font files: ${url(f)}\n\nUse on the web:\n${css(f)}\n`);
+  });
+  const blob=await z.generateAsync({type:'blob'});
+  if(DL){
+    try{await DL.save({filename:'Fontra.zip',data:blob});return toast('Fontra.zip saved')}
+    catch(e){if(e&&e.code==='declined')return}
+  }
+  triggerBrowserDownload(blob,'Fontra.zip');
+  toast('Fontra.zip downloaded');
+};
+
+bagUi();
+addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>
