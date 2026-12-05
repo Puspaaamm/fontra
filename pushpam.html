@@ -93,9 +93,30 @@ label.ck{display:flex;gap:8px;align-items:center}label.ck input{width:auto;margi
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
 import { getFirestore, collection, doc, onSnapshot, setDoc, addDoc, updateDoc, deleteDoc, serverTimestamp, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-import { getFirebaseConfig } from "./firebase-config.js";
 
-const firebaseConfig = await getFirebaseConfig();
+const DEFAULT_FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBjxahCOrLbMX8wxAWJX-tfcWSmMszIpaI",
+  authDomain: "fontraon.firebaseapp.com",
+  projectId: "fontraon",
+  storageBucket: "fontraon.firebasestorage.app",
+  messagingSenderId: "560916790104",
+  appId: "1:560916790104:web:2e8067add1ea774fde432d",
+  measurementId: "G-J9NBYGWS2B"
+};
+
+let firebaseConfig = { ...DEFAULT_FIREBASE_CONFIG };
+if (window.__FONTRA_FIREBASE__?.apiKey) {
+  firebaseConfig = { ...firebaseConfig, ...window.__FONTRA_FIREBASE__ };
+} else {
+  try {
+    const res = await fetch("./secrets/firebase.config.json", { cache: "no-store" });
+    if (res.ok) {
+      const localCfg = await res.json();
+      if (localCfg?.apiKey) firebaseConfig = { ...firebaseConfig, ...localCfg };
+    }
+  } catch (_) {}
+}
+
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
@@ -166,6 +187,7 @@ function applyTheme(forceRandom=false){
   ['--ac','--acc','--aco','--on-ac'].forEach((prop,idx)=>root.setProperty(prop,vals[idx]));
   $('activeThemeBadge').textContent=`${currentPalette[0]} · ${dark?'Dark':'Light'} (${S.set.mode})`;
 }
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{if(S.set.darkMode==='auto')render()});
 
 async function addLog(m){
   if(!currentUser)return;
@@ -173,9 +195,8 @@ async function addLog(m){
 }
 async function saveConfig(){
   if(!currentUser)return toast('Sign in as Admin first');
-  try{
-    await setDoc(doc(db,'config','main'),S.set,{merge:true});
-  }catch(err){toast('Firestore permission denied: '+(err.message||''))}
+  try{await setDoc(doc(db,'config','main'),S.set,{merge:true})}
+  catch(err){toast('Firestore permission denied: '+(err.message||''))}
 }
 
 /* ===== Firebase Listeners ===== */
@@ -186,25 +207,28 @@ onAuthStateChanged(auth,(user)=>{
 });
 
 onSnapshot(doc(db,'config','main'),(snap)=>{
-  if(snap.exists())S.set=Object.assign(S.set,snap.data());
-  render();
-});
+  if(snap.exists()){S.set=Object.assign(S.set,snap.data());render()}
+},()=>{});
+
 onSnapshot(collection(db,'fonts'),(snap)=>{
   S.fonts=snap.docs.map(d=>({id:d.id,...d.data()}));
-  render();
-});
+  if(tab==='fonts'||tab==='dash')render();
+},()=>{});
+
 onSnapshot(collection(db,'submissions'),(snap)=>{
   S.subs=snap.docs.map(d=>({id:d.id,...d.data()}));
-  render();
-});
+  if(tab==='subs'||tab==='dash')render();
+},()=>{});
+
 onSnapshot(collection(db,'users'),(snap)=>{
   S.users=snap.docs.map(d=>({id:d.id,...d.data()}));
-  render();
-});
+  if(tab==='users'||tab==='dash')render();
+},()=>{});
+
 onSnapshot(query(collection(db,'activity'),orderBy('t','desc'),limit(50)),(snap)=>{
   S.log=snap.docs.map(d=>({id:d.id,...d.data()}));
   if(tab==='act'||tab==='dash')render();
-});
+},()=>{});
 
 /* ===== Views ===== */
 const V={
@@ -297,7 +321,7 @@ $('authBtn').onclick=async()=>{
 };
 $('modeBtn').onclick=async()=>{
   S.set.darkMode=isDarkEffective()?'light':'dark';
-  applyTheme(false);
+  render();
   await saveConfig();
 };
 
@@ -311,7 +335,7 @@ document.addEventListener('click',async e=>{
     const chosen=sw.dataset.pickAccent;
     S.set.mode='fixed';S.set.accent=chosen;
     currentPalette=TH.find(x=>x[0]===chosen)||TH[0];
-    applyTheme(false);
+    render();
     await saveConfig();
     await addLog('Applied accent theme: '+chosen);
     return toast('Theme synced: '+chosen);
@@ -322,7 +346,7 @@ document.addEventListener('click',async e=>{
   const a=b.dataset.a,id=b.dataset.id,f=S.fonts.find(x=>x.id===id);
   try{
     switch(a){
-      case'shuf':S.set.mode='random';applyTheme(true);await saveConfig();await addLog('Shuffled random theme: '+currentPalette[0]);toast('Random theme: '+currentPalette[0]);break;
+      case'shuf':S.set.mode='random';applyTheme(true);render();await saveConfig();await addLog('Shuffled random theme: '+currentPalette[0]);toast('Random theme: '+currentPalette[0]);break;
       case'feat':if(!f)return;await updateDoc(doc(db,'fonts',id),{feat:!f.feat});await addLog((!f.feat?'Featured ':'Unfeatured ')+f.n);break;
       case'tog':if(!f)return;const ns=f.st==='published'?'hidden':'published';await updateDoc(doc(db,'fonts',id),{st:ns});await addLog((ns==='published'?'Published ':'Hid ')+f.n);break;
       case'edit':return form(id);
