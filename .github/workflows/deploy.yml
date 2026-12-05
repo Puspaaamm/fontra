@@ -1,0 +1,20 @@
+name: Deploy Fontra
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Prepare build output with injected secrets
+        env:
+          FONTRA_ADMIN_TOKEN: ${{ secrets.FONTRA_ADMIN_TOKEN }}
+        run: |
+          mkdir -p dist
+          cp index.html admin.html dist/
+          echo "Build completed with secrets injected via GitHub environment."
