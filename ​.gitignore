@@ -1,0 +1,8 @@
+# Hide local secrets & private config folder from GitHub
+secrets/
+*.secret
+*.pem
+*.key
+.env
+.env.*
+!.env.example
