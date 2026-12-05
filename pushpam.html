@@ -27,17 +27,15 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
 body{background:var(--bg);color:var(--tx);font:14px/1.5 Inter,system-ui,sans-serif;transition:background-color .2s,color .2s}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0}
 :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .mono{font:12px "JetBrains Mono",monospace}.mut{color:var(--mut)}
-/* header + tabs */
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bg);padding:12px 16px 8px;border-bottom:1px solid var(--bd)}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;flex-wrap:wrap}
 .lt{font:28px/1 Anton,sans-serif;letter-spacing:.03em;text-transform:uppercase}.lt i{display:inline-block;width:6px;height:6px;background:currentColor;margin-left:2px}
-.tag{font:600 11px Inter,sans-serif;background:var(--acc);color:var(--aco);padding:2px 10px;border-radius:9999px;margin-left:10px;vertical-align:middle;letter-spacing:.04em}
-.hd-act{display:flex;gap:8px;align-items:center}
+.tag{font:600 11px Inter,sans-serif;background:var(--acc);color:var(--aco);padding:2px 10px;border-radius:9999px;margin-left:10px;vertical-align:middle}
+.hd-act{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .ib{width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--bd);color:var(--tx)}
 .ib:hover{background:var(--hv)}
 #tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
@@ -46,16 +44,14 @@ button{cursor:pointer;background:none;border:0}
 .cb{background:var(--ac);color:var(--on-ac);border-radius:9px;padding:0 6px;font-size:11px}
 main{max-width:960px;margin:0 auto;padding:16px 16px 48px}
 h1{font-size:24px;font-weight:500;margin-bottom:16px}h2{font-size:16px;font-weight:500;margin:20px 0 10px}
-/* controls */
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
 input,select,textarea{border:1px solid var(--bd);border-radius:12px;padding:9px 12px;background:var(--bg);max-width:100%}
 .row input[type=search]{flex:1;min-width:180px;border-radius:9999px}
 textarea{width:100%;min-height:140px;margin-bottom:8px}
 label{display:block;font-weight:500;margin-bottom:12px}label input,label select{display:block;width:100%;margin-top:4px;font-weight:400}
 label.ck{display:flex;gap:8px;align-items:center}label.ck input{width:auto;margin:0}
-.pill{background:var(--ac);color:var(--on-ac);border-radius:9999px;padding:9px 22px;font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.pill{background:var(--ac);color:var(--on-ac);border-radius:9999px;padding:9px 22px;font-weight:500;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
 .pill.o{background:none;color:var(--ac);border:1px solid var(--bd)}
-/* cards + lists + swatches */
 .stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
 .st,.card,.it{border:1px solid var(--bd);border-radius:16px;padding:14px;background:var(--bg)}.st b{display:block;font-size:26px;font-weight:500}
 .card{margin-bottom:12px}
@@ -64,20 +60,17 @@ label.ck{display:flex;gap:8px;align-items:center}label.ck input{width:auto;margi
 .ac{display:flex;gap:4px;flex-wrap:wrap}.ac button,.bulk button{border:1px solid var(--bd);border-radius:9999px;padding:4px 12px;font-size:13px}.ac button:hover,.bulk button:hover{background:var(--hv)}
 .danger{color:var(--rd)}
 .bd{font:600 11px Inter,sans-serif;border-radius:9999px;padding:2px 10px;background:var(--hv)}.bd.published,.bd.approved,.bd.active{background:var(--acc);color:var(--aco)}.bd.rejected,.bd.banned{background:#fad2cf;color:#410002}
-.bulk{align-items:center}
 .empty{border:2px dashed var(--bd);border-radius:16px;padding:32px;text-align:center;color:var(--mut)}
 .swatches{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .sw{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--bd);border-radius:9999px;padding:6px 12px;font-size:13px;font-weight:500}
 .sw i{width:14px;height:14px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.15)}
 .sw.on{background:var(--acc);color:var(--aco);border-color:var(--ac)}
 .prev-box{margin-top:12px;padding:14px;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-/* toast + modal */
 #toast{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:90;background:#303030;color:#fff;padding:12px 20px;border-radius:8px;transform:translateY(24px);opacity:0;pointer-events:none;transition:.2s}
 #toast.show{transform:none;opacity:1}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:80}
 .modal.show{opacity:1;pointer-events:auto}
 .dlg{background:var(--bg);border-radius:24px;padding:24px;width:min(480px,100%);max-height:100%;overflow:auto}
-@media (max-width:600px){.bar{grid-template-columns:90px 1fr 48px}}
 </style>
 </head>
 <body>
@@ -86,7 +79,8 @@ label.ck{display:flex;gap:8px;align-items:center}label.ck input{width:auto;margi
     <div><span class="lt">Fontra<i></i></span><span class="tag">ADMIN</span><span class="mono mut" id="activeThemeBadge" style="margin-left:8px"></span></div>
     <div class="hd-act">
       <button class="ib" id="modeBtn" aria-label="Toggle light/dark mode" title="Toggle Light / Dark">◐</button>
-      <button class="pill o" data-a="exp">Export config</button>
+      <button class="pill o" id="authBtn">Sign in with Google</button>
+      <a class="pill o" href="index.html">Library</a>
     </div>
   </div>
   <nav id="tabs"></nav>
@@ -95,8 +89,18 @@ label.ck{display:flex;gap:8px;align-items:center}label.ck input{width:auto;margi
 <div id="toast" role="status"></div>
 <div class="modal" id="modal"><div class="dlg" id="mb" role="dialog" aria-modal="true"></div></div>
 
-<script>
-/* ===== Dynamic Color Palettes (15 accents: light + dark tokens) ===== */
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+import { getFirestore, collection, doc, onSnapshot, setDoc, addDoc, updateDoc, deleteDoc, serverTimestamp, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+import { getFirebaseConfig } from "./firebase-config.js";
+
+const firebaseConfig = await getFirebaseConfig();
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+/* ===== Dynamic Color Palettes ===== */
 const TH=[
 ['Blue','#0b57d0','#d3e3fd','#041e49','#fff','#a8c7fa','#0842a0','#d3e3fd','#062e6f'],
 ['Teal','#006a6a','#9cf1f0','#002020','#fff','#80d5d4','#004f50','#9cf1f0','#003737'],
@@ -115,46 +119,35 @@ const TH=[
 ['Mint','#006c4c','#89f8c7','#002114','#fff','#6cdbac','#005138','#89f8c7','#003826']
 ];
 const ACC=TH.map(x=>x[0]);
-
-/* ===== Data ===== */
-const KEY='fontra-admin',CATS=['unicode-hindi','krutidev','ams-calligraphy','sans-serif','serif','display','monospace'];
+const CATS=['unicode-hindi','krutidev','ams-calligraphy','sans-serif','serif','display','monospace'];
 const TABS=[['dash','Dashboard'],['fonts','Fonts'],['subs','Submissions'],['users','Users'],['look','Appearance'],['set','Settings'],['data','Data'],['act','Activity']];
-const FS=[
-  ['Noto Sans Devanagari','unicode-hindi',48200,'sans,hindi,marathi'],
-  ['Tiro Devanagari Hindi','unicode-hindi',9400,'serif,hindi,newspaper'],
-  ['Hind','unicode-hindi',31500,'sans,hindi,typing'],
-  ['Mukta','unicode-hindi',22800,'sans,hindi,marathi'],
-  ['Yatra One','unicode-hindi',12100,'display,hindi,wedding'],
-  ['Kalam','unicode-hindi',17600,'handwriting,hindi'],
-  ['Poppins','sans-serif',96000,'sans,geometric'],
-  ['Playfair Display','serif',54300,'serif,display']
+const DEFAULT_SEED_FONTS=[
+  {n:'Noto Sans Devanagari',c:'unicode-hindi',lic:'OFL',dl:48200,lk:1200,t:['sans','hindi','marathi'],st:'published',feat:true,y:2018,x:'हिंदी टाइपिंग और सुंदर देवनागरी लिपि'},
+  {n:'Tiro Devanagari Hindi',c:'unicode-hindi',lic:'OFL',dl:9400,lk:235,t:['serif','hindi','newspaper'],st:'published',feat:true,y:2020,x:'हिंदी टाइपिंग और सुंदर देवनागरी लिपि'},
+  {n:'Hind',c:'unicode-hindi',lic:'OFL',dl:31500,lk:780,t:['sans','hindi','typing'],st:'published',feat:false,y:2014,x:'हिंदी टाइपिंग और सुंदर देवनागरी लिपि'},
+  {n:'Mukta',c:'unicode-hindi',lic:'OFL',dl:22800,lk:570,t:['sans','hindi','marathi'],st:'published',feat:false,y:2015,x:'हिंदी टाइपिंग और सुंदर देवनागरी लिपि'},
+  {n:'Yatra One',c:'unicode-hindi',lic:'OFL',dl:12100,lk:302,t:['display','hindi','wedding'],st:'published',feat:false,y:2016,x:'शुभ विवाह · श्री गणेशाय नमः'},
+  {n:'Kalam',c:'unicode-hindi',lic:'OFL',dl:17600,lk:440,t:['handwriting','hindi'],st:'published',feat:false,y:2016,x:'नमस्ते, आपका स्वागत है'},
+  {n:'Poppins',c:'latin',lic:'OFL',dl:96000,lk:2400,t:['sans','geometric'],st:'published',feat:false,y:2014,x:'Quick brown fox jumps over the lazy dog'},
+  {n:'Playfair Display',c:'latin',lic:'OFL',dl:54300,lk:1350,t:['serif','display'],st:'published',feat:false,y:2012,x:'Quick brown fox jumps over the lazy dog'}
 ];
-const uid=()=>Math.random().toString(36).slice(2,8);
-const seed=()=>({
-  fonts:FS.map(([n,c,dl,t],i)=>({id:uid(),n,c,lic:'OFL',dl,t:t.split(','),st:'published',feat:i<2,lk:Math.round(dl/40),y:2012+i})),
-  subs:[['Shubh Vivah','Aarav Sharma','AMS Calligraphy','shubh-vivah.ttf'],['KrutiDev Lite','Rohan Das','Kruti Dev','krutidev-lite.ttf'],['Devanagari Sans UI','Meera Iyer','Unicode','dev-sans-ui.woff2'],['Poster Swash','Sana Khan','AMS Calligraphy','poster-swash.ttf']].map(([n,by,enc,file])=>({id:uid(),n,by,enc,file,st:'pending'})),
-  users:[['Aarav Sharma','aarav@example.com','creator'],['Meera Iyer','meera@example.com','creator'],['Rohan Das','rohan@example.com','user'],['Sana Khan','sana@example.com','user'],['Admin','admin@example.com','admin']].map(([name,email,role])=>({id:uid(),name,email,role,st:'active'})),
-  set:{name:'Fontra',tag:'Fonts for Hindi & Devanagari',prev:'क से ज्ञ तक हिंदी टाइपिंग और सुंदर देवनागरी लिपि का लाइव प्रीव्यू देखें।',seoT:'Fontra – Hindi & Devanagari Fonts',seoD:'Free Unicode Hindi, Kruti Dev and AMS Calligraphy fonts.',uploads:true,mod:true,maint:false,mode:'random',accent:'Blue',darkMode:'auto',banner:'',bannerOn:false},
+
+let S={
+  fonts:[],
+  subs:[],
+  users:[],
+  set:{name:'Fontra',tag:'Fonts for Hindi & Devanagari',prev:'',seoT:'Fontra – Hindi & Devanagari Fonts',seoD:'Free Unicode Hindi, Kruti Dev and AMS Calligraphy fonts.',uploads:true,mod:true,maint:false,mode:'random',accent:'Blue',darkMode:'auto',banner:'',bannerOn:false},
   log:[]
-});
-let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!S||!Array.isArray(S.fonts))S=seed();
-S.set=Object.assign(seed().set,S.set||{});
-if(!Array.isArray(S.subs))S.subs=[];
-if(!Array.isArray(S.users))S.users=[];
-if(!Array.isArray(S.log))S.log=[];
+};
 
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const log=m=>{S.log.unshift({t:Date.now(),m});S.log=S.log.slice(0,100)};
-const $=id=>document.getElementById(id),cp=x=>new Intl.NumberFormat('en',{notation:'compact'}).format(x);
+let currentUser=null,tab='dash',q='',armed=null,currentPalette=TH[Math.floor(Math.random()*TH.length)];
+const sel=new Set();
+const $=id=>document.getElementById(id),cp=x=>new Intl.NumberFormat('en',{notation:'compact'}).format(x||0);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let tab='dash',q='',armed=null,currentPalette=TH[0];const sel=new Set();
-let DL=null;try{if(window.claude&&typeof window.claude.use==='function')window.claude.use('downloads').then(d=>{DL=d},()=>{})}catch(e){}
-let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2400)}
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600)}
 function ask(k,b){if(armed===k){armed=null;return 0}armed=k;b.dataset.l=b.dataset.l||b.textContent;b.textContent='Tap again to confirm';setTimeout(()=>{if(armed===k){armed=null;b.textContent=b.dataset.l}},3000);return 1}
-const cfg=()=>JSON.stringify({fonts:S.fonts,subs:S.subs,users:S.users,set:S.set},null,2);
 
-/* ===== Apply Dynamic Theme to Admin ===== */
+/* ===== Dynamic Theme ===== */
 function isDarkEffective(){
   if(S.set.darkMode==='dark')return true;
   if(S.set.darkMode==='light')return false;
@@ -171,24 +164,61 @@ function applyTheme(forceRandom=false){
   const vals=dark?currentPalette.slice(5):currentPalette.slice(1,5);
   const root=document.documentElement.style;
   ['--ac','--acc','--aco','--on-ac'].forEach((prop,idx)=>root.setProperty(prop,vals[idx]));
-  const badge=$('activeThemeBadge');
-  if(badge)badge.textContent=`${currentPalette[0]} · ${dark?'Dark':'Light'} (${S.set.mode})`;
+  $('activeThemeBadge').textContent=`${currentPalette[0]} · ${dark?'Dark':'Light'} (${S.set.mode})`;
 }
-matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{if(S.set.darkMode==='auto')applyTheme(false)});
+
+async function addLog(m){
+  if(!currentUser)return;
+  try{await addDoc(collection(db,'activity'),{m,by:currentUser.email||'',t:Date.now(),ts:serverTimestamp()})}catch(_){}
+}
+async function saveConfig(){
+  if(!currentUser)return toast('Sign in as Admin first');
+  try{
+    await setDoc(doc(db,'config','main'),S.set,{merge:true});
+  }catch(err){toast('Firestore permission denied: '+(err.message||''))}
+}
+
+/* ===== Firebase Listeners ===== */
+onAuthStateChanged(auth,(user)=>{
+  currentUser=user;
+  $('authBtn').textContent=user?`Sign out (${user.displayName||'Admin'})`:'Sign in with Google';
+  render();
+});
+
+onSnapshot(doc(db,'config','main'),(snap)=>{
+  if(snap.exists())S.set=Object.assign(S.set,snap.data());
+  render();
+});
+onSnapshot(collection(db,'fonts'),(snap)=>{
+  S.fonts=snap.docs.map(d=>({id:d.id,...d.data()}));
+  render();
+});
+onSnapshot(collection(db,'submissions'),(snap)=>{
+  S.subs=snap.docs.map(d=>({id:d.id,...d.data()}));
+  render();
+});
+onSnapshot(collection(db,'users'),(snap)=>{
+  S.users=snap.docs.map(d=>({id:d.id,...d.data()}));
+  render();
+});
+onSnapshot(query(collection(db,'activity'),orderBy('t','desc'),limit(50)),(snap)=>{
+  S.log=snap.docs.map(d=>({id:d.id,...d.data()}));
+  if(tab==='act'||tab==='dash')render();
+});
 
 /* ===== Views ===== */
 const V={
 dash(){
-  const f=S.fonts,pub=f.filter(x=>x.st==='published').length,top=[...f].sort((a,b)=>b.dl-a.dl).slice(0,5),mx=top[0]?top[0].dl||1:1;
+  const f=S.fonts,pub=f.filter(x=>x.st==='published').length,top=[...f].sort((a,b)=>(b.dl||0)-(a.dl||0)).slice(0,5),mx=top[0]?top[0].dl||1:1;
   return `<div class="stats">${[['Fonts',f.length],['Published',pub],['Hidden / draft',f.length-pub],['Pending review',S.subs.filter(s=>s.st==='pending').length],['Users',S.users.length],['Downloads',cp(f.reduce((a,x)=>a+(+x.dl||0),0))],['Likes',cp(f.reduce((a,x)=>a+(+x.lk||0),0))]].map(([a,b])=>`<div class="st"><span class="mut">${a}</span><b>${b}</b></div>`).join('')}</div>
-  <h2>Top fonts by downloads</h2>${top.map(x=>`<div class="bar"><span>${esc(x.n)}</span><i style="width:${Math.max(2,(+x.dl||0)/mx*100)}%"></i><em class="mono">${cp(+x.dl||0)}</em></div>`).join('')||'<div class="empty">No fonts yet.</div>'}
+  <h2>Top fonts by downloads</h2>${top.map(x=>`<div class="bar"><span>${esc(x.n)}</span><i style="width:${Math.max(2,(+x.dl||0)/mx*100)}%"></i><em class="mono">${cp(+x.dl||0)}</em></div>`).join('')||'<div class="empty">No fonts in Firestore yet. Go to Data tab and click "Seed Default Fonts".</div>'}
   <h2>Recent activity</h2>${V.act(5)}`},
 fonts(){return `<div class="row"><input id="fq" type="search" placeholder="Search name, tag or category" value="${esc(q)}" aria-label="Search fonts"><button class="pill" data-a="add">+ Add font</button></div><div class="row bulk" id="bulk"></div><div id="fl"></div>`},
 subs(){
   const L=[...S.subs].sort((a,b)=>(a.st==='pending'?0:1)-(b.st==='pending'?0:1));
   return L.map(s=>`<div class="it"><div class="g"><b>${esc(s.n)}</b><div class="mut mono">${esc(s.enc)} · ${esc(s.file)} · by ${esc(s.by)}</div></div><span class="bd ${esc(s.st)}">${esc(s.st)}</span>${s.st==='pending'?`<div class="ac"><button data-a="sa" data-id="${esc(s.id)}">Approve</button><button class="danger" data-a="sr" data-id="${esc(s.id)}">Reject</button></div>`:''}</div>`).join('')||'<div class="empty">No submissions.</div>'},
 users(){
-  return S.users.map(u=>`<div class="it"><div class="g"><b>${esc(u.name)}</b><div class="mut mono">${esc(u.email)}</div></div><span class="bd ${esc(u.st)}">${esc(u.st)}</span><select data-role="${esc(u.id)}" aria-label="Role">${['user','creator','admin'].map(r=>`<option ${r===u.role?'selected':''}>${r}</option>`).join('')}</select><div class="ac"><button class="danger" data-a="ub" data-id="${esc(u.id)}">${u.st==='banned'?'Unban':'Ban'}</button><button class="danger" data-a="ur" data-id="${esc(u.id)}">Remove</button></div></div>`).join('')||'<div class="empty">No users.</div>'},
+  return S.users.map(u=>`<div class="it"><div class="g"><b>${esc(u.name)}</b><div class="mut mono">${esc(u.email)} (${esc(u.id)})</div></div><span class="bd ${esc(u.st||'active')}">${esc(u.st||'active')}</span><select data-role="${esc(u.id)}" aria-label="Role">${['user','creator','admin'].map(r=>`<option ${r===u.role?'selected':''}>${r}</option>`).join('')}</select><div class="ac"><button class="danger" data-a="ub" data-id="${esc(u.id)}">${u.st==='banned'?'Unban':'Ban'}</button><button class="danger" data-a="ur" data-id="${esc(u.id)}">Remove</button></div></div>`).join('')||'<div class="empty">No users yet.</div>'},
 look(){
   const s=S.set;
   return `<div class="card">
@@ -208,7 +238,7 @@ look(){
     <label>Fixed accent palette
       <select data-k="accent">${ACC.map(a=>`<option ${a===s.accent?'selected':''}>${a}</option>`).join('')}</select>
     </label>
-    <div><span class="mut mono">Quick theme swatches</span>
+    <div><span class="mut mono">Quick theme swatches (syncs live to Firestore)</span>
       <div class="swatches">${TH.map(p=>{
         const on=currentPalette&&currentPalette[0]===p[0];
         const dot=isDarkEffective()?p[5]:p[1];
@@ -216,131 +246,140 @@ look(){
       }).join('')}</div>
     </div>
     <div class="prev-box">
-      <div><b>Live Dynamic Theme Preview</b><div class="mut mono">Primary · Container · On-Container tokens active</div></div>
+      <div><b>Live Dynamic Theme Preview</b><div class="mut mono">Changes sync to both Admin & Library</div></div>
       <button type="button" class="pill" data-a="shuf">Shuffle Random Theme</button>
     </div>
   </div>
   <div class="card"><label class="ck"><input type="checkbox" data-k="bannerOn" ${s.bannerOn?'checked':''}> Show announcement banner</label><label>Banner text<input data-k="banner" value="${esc(s.banner)}" placeholder="e.g. New AMS Calligraphy fonts added"></label></div>`},
 set(){
-  const s=S.set,i=(k,l)=>`<label>${l}<input data-k="${k}" value="${esc(s[k])}"></label>`,c=(k,l)=>`<label class="ck"><input type="checkbox" data-k="${k}" ${s[k]?'checked':''}> ${l}</label>`;
-  return `<div class="card">${i('name','Site name')}${i('tag','Tagline')}${i('prev','Default preview text')}${i('seoT','SEO title')}${i('seoD','SEO description')}</div>
-  <div class="card">${c('uploads','Allow font uploads from users')}${c('mod','Require approval for new submissions')}${c('maint','Maintenance mode')}</div>
-  <p class="mut">Real access control needs a backend (Firebase Auth and Firestore rules). Until then, anyone who has this page’s link can open it.</p>`},
+  const s=S.set,i=(k,l)=>`<label>${l}<input data-k="${k}" value="${esc(s[k]||'')}"></label>`,c=(k,l)=>`<label class="ck"><input type="checkbox" data-k="${k}" ${s[k]?'checked':''}> ${l}</label>`;
+  return `<div class="card">${i('name','Site name')}${i('tag','Tagline')}${i('prev','Global preview override (leave blank for per-font text)')}${i('seoT','SEO title')}${i('seoD','SEO description')}</div>
+  <div class="card">${c('uploads','Allow font uploads from users')}${c('mod','Require approval for new submissions')}${c('maint','Maintenance mode')}</div>`},
 data(){
-  return `<div class="row"><button class="pill" data-a="exp">Download fontra-config.json</button><button class="pill o" data-a="cpy">Copy JSON</button></div>
-  <h2>Import config</h2><textarea id="imp" class="mono" placeholder="Paste a fontra-config.json here"></textarea><button class="pill o" data-a="imp">Import</button>
-  <h2>Danger zone</h2><div class="row"><button class="pill o danger" data-a="rst">Reset to sample data</button></div>`},
+  return `<div class="row">
+    <button class="pill" data-a="seed">Seed Default Fonts to Firestore</button>
+    <button class="pill o" data-a="exp">Download JSON Backup</button>
+  </div>
+  <p class="mut">Connected to Firebase project: <span class="mono">${esc(firebaseConfig.projectId)}</span></p>`},
 act(n){
-  const L=S.log.slice(0,n||100);
-  return (L.map(l=>`<div class="it"><span class="mono mut">${new Date(l.t).toLocaleString()}</span><div class="g">${esc(l.m)}</div></div>`).join('')||'<div class="empty">Nothing yet. Actions you take here are logged.</div>')+(n?'':`<div class="row"><button class="pill o danger" data-a="clr">Clear log</button></div>`)}
+  const L=S.log.slice(0,n||50);
+  return L.map(l=>`<div class="it"><span class="mono mut">${new Date(l.t).toLocaleString()}</span><div class="g">${esc(l.m)}</div></div>`).join('')||'<div class="empty">No activity logged yet.</div>'}
 };
 
-/* ===== Fonts list ===== */
 function fl(){
   const k=q.trim().toLowerCase(),L=S.fonts.filter(f=>!k||(f.n+' '+f.c+' '+(f.t||[]).join(' ')).toLowerCase().includes(k));
-  $('fl').innerHTML=L.length?L.map(f=>`<div class="it"><input type="checkbox" data-sel="${esc(f.id)}" ${sel.has(f.id)?'checked':''} aria-label="Select ${esc(f.n)}"><div class="g"><b>${f.feat?'★ ':''}${esc(f.n)}</b><div class="mut mono">${esc(f.c)} · ${esc(f.lic)} · ${cp(+f.dl||0)} downloads</div></div><span class="bd ${esc(f.st)}">${esc(f.st)}</span><div class="ac"><button data-a="feat" data-id="${esc(f.id)}">${f.feat?'Unfeature':'Feature'}</button><button data-a="tog" data-id="${esc(f.id)}">${f.st==='published'?'Hide':'Publish'}</button><button data-a="edit" data-id="${esc(f.id)}">Edit</button><button class="danger" data-a="del" data-id="${esc(f.id)}">Delete</button></div></div>`).join(''):'<div class="empty">No fonts match.</div>';
+  $('fl').innerHTML=L.length?L.map(f=>`<div class="it"><input type="checkbox" data-sel="${esc(f.id)}" ${sel.has(f.id)?'checked':''}><div class="g"><b>${f.feat?'★ ':''}${esc(f.n)}</b><div class="mut mono">${esc(f.c)} · ${esc(f.lic||'OFL')} · ${cp(+f.dl||0)} downloads</div></div><span class="bd ${esc(f.st)}">${esc(f.st)}</span><div class="ac"><button data-a="feat" data-id="${esc(f.id)}">${f.feat?'Unfeature':'Feature'}</button><button data-a="tog" data-id="${esc(f.id)}">${f.st==='published'?'Hide':'Publish'}</button><button data-a="edit" data-id="${esc(f.id)}">Edit</button><button class="danger" data-a="del" data-id="${esc(f.id)}">Delete</button></div></div>`).join(''):'<div class="empty">No fonts match.</div>';
   $('bulk').innerHTML=sel.size?`<span>${sel.size} selected</span><button data-a="bp">Publish</button><button data-a="bh">Hide</button><button class="danger" data-a="bd">Delete</button>`:'';
 }
+
 function render(){
   applyTheme(false);
   const pend=S.subs.filter(s=>s.st==='pending').length;
   $('tabs').innerHTML=TABS.map(([k,l])=>`<button class="chip ${tab===k?'on':''}" data-tab="${k}">${l}${k==='subs'&&pend?` <b class="cb">${pend}</b>`:''}</button>`).join('');
+  if(!currentUser){
+    $('view').innerHTML=`<div class="empty"><h3>Admin Sign-In Required</h3><p>Sign in with your authorized Google Admin account to manage <b>fontraon</b>.</p><br><button class="pill" id="loginGateBtn">Sign in with Google</button></div>`;
+    return;
+  }
   $('view').innerHTML=`<h1>${TABS.find(x=>x[0]===tab)[1]}</h1>`+V[tab]();
   if(tab==='fonts')fl();
-  save();
 }
 
-/* ===== Add / edit font ===== */
 function form(id){
   const f=S.fonts.find(x=>x.id===id)||{n:'',c:'unicode-hindi',lic:'OFL',st:'published',t:[],feat:false},o=(a,v)=>a.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('');
-  $('mb').innerHTML=`<h2 style="margin-top:0">${id?'Edit font':'Add font'}</h2><label>Name<input id="f1" value="${esc(f.n)}"></label><label>Category<select id="f2">${o(CATS,f.c)}</select></label><label>License<select id="f3">${o(['OFL','MIT','Freeware'],f.lic)}</select></label><label>Status<select id="f4">${o(['published','hidden','draft'],f.st)}</select></label><label>Tags (comma separated)<input id="f5" value="${esc((f.t||[]).join(', '))}"></label><label class="ck"><input type="checkbox" id="f6" ${f.feat?'checked':''}> Featured</label><div class="row"><button class="pill" data-a="fs" data-id="${esc(id||'')}">Save</button><button class="pill o" data-a="fx">Cancel</button></div>`;
-  $('modal').classList.add('show');$('f1').focus();return 1;
+  $('mb').innerHTML=`<h2 style="margin-top:0">${id?'Edit font':'Add font'}</h2><label>Name<input id="f1" value="${esc(f.n)}"></label><label>Category<select id="f2">${o(CATS,f.c)}</select></label><label>License<select id="f3">${o(['OFL','MIT','Freeware'],f.lic||'OFL')}</select></label><label>Status<select id="f4">${o(['published','hidden','draft'],f.st)}</select></label><label>Tags (comma separated)<input id="f5" value="${esc((f.t||[]).join(', '))}"></label><label class="ck"><input type="checkbox" id="f6" ${f.feat?'checked':''}> Featured</label><div class="row"><button class="pill" data-a="fs" data-id="${esc(id||'')}">Save</button><button class="pill o" data-a="fx">Cancel</button></div>`;
+  $('modal').classList.add('show');$('f1').focus();
 }
 const closeM=()=>$('modal').classList.remove('show');
 
-/* ===== Export / copy ===== */
-function triggerBrowserDownload(text,filename){
-  const blob=new Blob([text],{type:'application/json'});
-  const a=document.createElement('a');
-  const href=URL.createObjectURL(blob);
-  a.href=href;a.download=filename;document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(href),1500);
-}
-async function copyJ(){try{await navigator.clipboard.writeText(cfg());toast('Config copied to clipboard')}catch(e){toast('Couldn’t copy. Open the Data tab and copy it manually.')}}
-async function exportJ(){
-  if(DL){
-    try{await DL.save({filename:'fontra-config.json',data:cfg()});toast('fontra-config.json saved');log('Exported config');save();return}
-    catch(e){if(e&&e.code==='declined')return}
-  }
-  triggerBrowserDownload(cfg(),'fontra-config.json');
-  log('Exported config');save();toast('fontra-config.json downloaded');
-}
-
-/* ===== Actions ===== */
-$('modeBtn').onclick=()=>{
-  S.set.darkMode=isDarkEffective()?'light':'dark';
-  log('Switched admin mode to '+S.set.darkMode);
-  save();render();
+$('authBtn').onclick=async()=>{
+  if(currentUser){await signOut(auth);toast('Signed out')}
+  else{try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){toast(e.message)}}
 };
-document.addEventListener('click',e=>{
+$('modeBtn').onclick=async()=>{
+  S.set.darkMode=isDarkEffective()?'light':'dark';
+  applyTheme(false);
+  await saveConfig();
+};
+
+document.addEventListener('click',async e=>{
+  if(e.target.id==='loginGateBtn'){
+    try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(err){toast(err.message)}
+    return;
+  }
   const sw=e.target.closest('[data-pick-accent]');
   if(sw){
     const chosen=sw.dataset.pickAccent;
-    S.set.mode='fixed';
-    S.set.accent=chosen;
+    S.set.mode='fixed';S.set.accent=chosen;
     currentPalette=TH.find(x=>x[0]===chosen)||TH[0];
-    log('Applied accent theme: '+chosen);
-    save();render();
-    return toast('Theme set to '+chosen);
+    applyTheme(false);
+    await saveConfig();
+    await addLog('Applied accent theme: '+chosen);
+    return toast('Theme synced: '+chosen);
   }
   const t=e.target.closest('[data-tab]');if(t){tab=t.dataset.tab;return render()}
   if(e.target===$('modal'))return closeM();
   const b=e.target.closest('[data-a]');if(!b)return;
   const a=b.dataset.a,id=b.dataset.id,f=S.fonts.find(x=>x.id===id);
-  switch(a){
-    case'shuf':S.set.mode='random';applyTheme(true);log('Shuffled random theme: '+currentPalette[0]);toast('Random theme: '+currentPalette[0]);break;
-    case'feat':if(!f)return;f.feat=!f.feat;log((f.feat?'Featured ':'Unfeatured ')+f.n);break;
-    case'tog':if(!f)return;f.st=f.st==='published'?'hidden':'published';log((f.st==='published'?'Published ':'Hid ')+f.n);break;
-    case'edit':return form(id);
-    case'add':return form();
-    case'del':if(!f||ask('d'+id,b))return;S.fonts=S.fonts.filter(x=>x.id!==id);sel.delete(id);log('Deleted '+f.n);break;
-    case'bp':case'bh':S.fonts.forEach(x=>{if(sel.has(x.id))x.st=a==='bp'?'published':'hidden'});log(`Bulk ${a==='bp'?'published':'hid'} ${sel.size} fonts`);break;
-    case'bd':if(ask('bd',b))return;log('Bulk deleted '+sel.size+' fonts');S.fonts=S.fonts.filter(x=>!sel.has(x.id));sel.clear();break;
-    case'fx':return closeM();
-    case'fs':{
-      const nm=$('f1').value.trim();if(!nm)return toast('Give the font a name');
-      const v={n:nm,c:$('f2').value,lic:$('f3').value,st:$('f4').value,t:$('f5').value.split(',').map(x=>x.trim()).filter(Boolean),feat:$('f6').checked};
-      if(id){if(f){Object.assign(f,v);log('Edited '+nm)}}else{S.fonts.push({id:uid(),dl:0,lk:0,y:new Date().getFullYear(),...v});log('Added '+nm)}
-      closeM();break}
-    case'sa':{const s=S.subs.find(x=>x.id===id);if(!s)return;s.st='approved';S.fonts.push({id:uid(),n:s.n,c:{'Unicode':'unicode-hindi','Kruti Dev':'krutidev','AMS Calligraphy':'ams-calligraphy'}[s.enc]||'display',lic:'OFL',st:'published',t:[],feat:false,dl:0,lk:0,y:new Date().getFullYear()});log('Approved '+s.n);break}
-    case'sr':{const s=S.subs.find(x=>x.id===id);if(!s)return;s.st='rejected';log('Rejected '+s.n);break}
-    case'ub':{const u=S.users.find(x=>x.id===id);if(!u)return;u.st=u.st==='banned'?'active':'banned';log((u.st==='banned'?'Banned ':'Unbanned ')+u.name);break}
-    case'ur':{const u=S.users.find(x=>x.id===id);if(!u||ask('u'+id,b))return;S.users=S.users.filter(x=>x.id!==id);log('Removed '+u.name);break}
-    case'exp':return exportJ();
-    case'cpy':return copyJ();
-    case'imp':try{const j=JSON.parse($('imp').value);if(!j||!Array.isArray(j.fonts))throw 0;const base=seed();S=Object.assign(base,j,{set:Object.assign(base.set,j.set||{}),log:S.log});log('Imported config');toast('Config imported')}catch(err){return toast('That isn’t a valid Fontra config')}break;
-    case'rst':if(ask('rst',b))return;S=seed();currentPalette=TH[0];log('Reset to sample data');break;
-    case'clr':if(ask('clr',b))return;S.log=[];break;
-  }
-  save();render();
+  try{
+    switch(a){
+      case'shuf':S.set.mode='random';applyTheme(true);await saveConfig();await addLog('Shuffled random theme: '+currentPalette[0]);toast('Random theme: '+currentPalette[0]);break;
+      case'feat':if(!f)return;await updateDoc(doc(db,'fonts',id),{feat:!f.feat});await addLog((!f.feat?'Featured ':'Unfeatured ')+f.n);break;
+      case'tog':if(!f)return;const ns=f.st==='published'?'hidden':'published';await updateDoc(doc(db,'fonts',id),{st:ns});await addLog((ns==='published'?'Published ':'Hid ')+f.n);break;
+      case'edit':return form(id);
+      case'add':return form();
+      case'del':if(!f||ask('d'+id,b))return;await deleteDoc(doc(db,'fonts',id));sel.delete(id);await addLog('Deleted '+f.n);break;
+      case'bp':case'bh':for(const fid of sel){await updateDoc(doc(db,'fonts',fid),{st:a==='bp'?'published':'hidden'})}await addLog(`Bulk updated ${sel.size} fonts`);break;
+      case'bd':if(ask('bd',b))return;for(const fid of sel){await deleteDoc(doc(db,'fonts',fid))}await addLog(`Bulk deleted ${sel.size} fonts`);sel.clear();break;
+      case'fx':return closeM();
+      case'fs':{
+        const nm=$('f1').value.trim();if(!nm)return toast('Give the font a name');
+        const v={n:nm,c:$('f2').value,lic:$('f3').value,st:$('f4').value,t:$('f5').value.split(',').map(x=>x.trim()).filter(Boolean),feat:$('f6').checked};
+        if(id){await updateDoc(doc(db,'fonts',id),v);await addLog('Edited '+nm)}
+        else{await addDoc(collection(db,'fonts'),{dl:0,lk:0,y:new Date().getFullYear(),...v});await addLog('Added '+nm)}
+        closeM();break}
+      case'sa':{
+        const s=S.subs.find(x=>x.id===id);if(!s)return;
+        await updateDoc(doc(db,'submissions',id),{st:'approved'});
+        await addDoc(collection(db,'fonts'),{n:s.n,d:s.by,c:{'Unicode':'unicode-hindi','Kruti Dev':'krutidev','AMS Calligraphy':'ams-calligraphy'}[s.enc]||'display',lic:'OFL',st:'published',t:[],feat:false,dl:0,lk:0,y:new Date().getFullYear()});
+        await addLog('Approved submission: '+s.n);break}
+      case'sr':{const s=S.subs.find(x=>x.id===id);if(!s)return;await updateDoc(doc(db,'submissions',id),{st:'rejected'});await addLog('Rejected submission: '+s.n);break}
+      case'ub':{const u=S.users.find(x=>x.id===id);if(!u)return;const st2=u.st==='banned'?'active':'banned';await updateDoc(doc(db,'users',id),{st:st2});await addLog((st2==='banned'?'Banned ':'Unbanned ')+u.name);break}
+      case'ur':{const u=S.users.find(x=>x.id===id);if(!u||ask('u'+id,b))return;await deleteDoc(doc(db,'users',id));await addLog('Removed user: '+u.name);break}
+      case'seed':{
+        for(const item of DEFAULT_SEED_FONTS){
+          const slugId=item.n.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+          await setDoc(doc(db,'fonts',slugId),item,{merge:true});
+        }
+        await saveConfig();
+        await addLog('Seeded default fonts to Firestore');
+        toast('Default fonts seeded to Firestore!');
+        break}
+      case'exp':{
+        const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
+        const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='fontra-firestore-backup.json';a.click();
+        break}
+    }
+  }catch(err){toast('Error: '+(err.message||err))}
 });
+
 document.addEventListener('input',e=>{
   const t=e.target;
   if(t.id==='fq'){q=t.value;fl()}
   else if(t.dataset.k){
     S.set[t.dataset.k]=t.type==='checkbox'?t.checked:t.value;
-    save();
     if(['mode','accent','darkMode'].includes(t.dataset.k))render();
   }
 });
-document.addEventListener('change',e=>{
+document.addEventListener('change',async e=>{
   const t=e.target;
   if(t.dataset.sel){t.checked?sel.add(t.dataset.sel):sel.delete(t.dataset.sel);fl()}
-  else if(t.dataset.role){const u=S.users.find(x=>x.id===t.dataset.role);if(u){u.role=t.value;log(`${u.name} is now ${u.role}`);render()}}
-  else if(t.dataset.k){log('Changed setting: '+t.dataset.k);save()}
+  else if(t.dataset.role){
+    try{await updateDoc(doc(db,'users',t.dataset.role),{role:t.value});await addLog(`Updated role to ${t.value}`);toast('Role updated')}
+    catch(err){toast(err.message)}
+  }
+  else if(t.dataset.k){await saveConfig();await addLog('Updated setting: '+t.dataset.k);toast('Saved to Firestore')}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
-applyTheme(true);
 render();
 </script>
 </body>
